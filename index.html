@@ -287,7 +287,7 @@
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 1;
     }
-    .env-card-insert img {
+    .env-card-insert > img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -314,9 +314,10 @@
       align-items: center;
     }
     .env-mini-stamps img {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       object-fit: contain;
+      display: block;
     }
     .envelope-stage.pulled .env-card-insert {
       transform: translateY(-42px);
@@ -758,7 +759,7 @@
       <div class="step-title">寄出一封來自海裡的信封</div>
       <div class="postcard">
         <div class="photo-box" style="background: linear-gradient(160deg, #071e30 0%, #1d5375 55%, #7ea9be 100%);">
-          <img class="main-photo" src="img/1.jpeg" alt="OceanMurmurs" onerror="this.style.display='none'" />
+          <img class="main-photo" src="img/1.jpg" alt="OceanMurmurs" onerror="this.style.display='none'" />
           <div class="watermark-corner">
             <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
             <span>OCEANMURMURS</span>
@@ -785,7 +786,7 @@
       <div class="step-title">選擇你喜歡的海洋畫面</div>
       <div class="postcard">
         <div class="photo-box" id="select-photo-bg">
-          <img class="main-photo" id="select-main-img" src="img/1.jpeg" alt="主圖" onerror="this.style.display='none'" />
+          <img class="main-photo" id="select-main-img" src="img/1.jpg" alt="主圖" onerror="this.style.display='none'" />
           <div class="watermark-corner">
             <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
             <span>OCEANMURMURS</span>
@@ -832,7 +833,7 @@
       <div class="step-title">蓋上 3 枚潛水日誌印章</div>
       <div class="postcard">
         <div class="photo-box" id="dec-photo-bg">
-          <img class="main-photo" id="dec-img" src="img/1.jpeg" alt="主圖" onerror="this.style.display='none'" />
+          <img class="main-photo" id="dec-img" src="img/1.jpg" alt="主圖" onerror="this.style.display='none'" />
           <div class="watermark-corner">
             <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
             <span>OCEANMURMURS</span>
@@ -874,7 +875,7 @@
       <div class="step-title">準備封入信封並傳送</div>
       <div class="postcard">
         <div class="photo-box" id="pre-photo-bg">
-          <img class="main-photo" id="pre-img" src="img/1.jpeg" alt="預覽" onerror="this.style.display='none'" />
+          <img class="main-photo" id="pre-img" src="img/1.jpg" alt="預覽" onerror="this.style.display='none'" />
           <div class="watermark-corner">
             <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
             <span>OCEANMURMURS</span>
@@ -900,7 +901,7 @@
 
       <div class="envelope-stage" id="sent-envelope" onclick="this.classList.toggle('pulled')">
         <div class="env-card-insert" id="sent-card-bg">
-          <img id="sent-card-img" src="img/1.jpeg" alt="信封內卡" onerror="this.style.display='none'" />
+          <img id="sent-card-img" src="img/1.jpg" alt="信封內卡" onerror="this.style.display='none'" />
           <div class="env-card-mini-body" id="sent-card-mini"></div>
         </div>
         <div class="env-pouch">
@@ -939,7 +940,7 @@
       <div id="recv-sealed-box">
         <div class="envelope-stage" id="recv-envelope" onclick="openReceivedEnvelope()">
           <div class="env-card-insert" id="recv-card-bg">
-            <img id="recv-card-img" src="img/1.jpeg" alt="信封內卡" onerror="this.style.display='none'" />
+            <img id="recv-card-img" src="img/1.jpg" alt="信封內卡" onerror="this.style.display='none'" />
           </div>
           <div class="env-pouch">
             <div class="env-notch"></div>
@@ -960,7 +961,7 @@
       <div id="recv-opened-box" style="display:none;">
         <div class="postcard">
           <div class="photo-box" id="rec-photo-bg">
-            <img class="main-photo" id="rec-img" src="img/1.jpeg" alt="收到的明信片" onerror="this.style.display='none'" />
+            <img class="main-photo" id="rec-img" src="img/1.jpg" alt="收到的明信片" onerror="this.style.display='none'" />
             <div class="watermark-corner">
               <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
               <span>OCEANMURMURS</span>
@@ -1007,7 +1008,7 @@
       {
         id: 1,
         label: '靜止的藍洞光柱',
-        src: 'img/1.jpeg',
+        src: 'img/1.jpg',
         bg: 'linear-gradient(160deg, #071e30 0%, #1d5375 55%, #7ea9be 100%)',
         slogan: 'Inhale Blue, Exhale 2027',
         blessing: 'Inhale Blue, Exhale 2027\n願你新的一年自在呼吸',
@@ -1015,7 +1016,7 @@
       {
         id: 2,
         label: '氣泡上升的階梯',
-        src: 'img/2.jpeg',
+        src: 'img/2.jpg',
         bg: 'linear-gradient(180deg, #2d7aa0 0%, #0d3b59 55%, #071c2b 100%)',
         slogan: '讓每一次吐氣，都更靠近自己',
         blessing: '讓每一次吐氣，都更靠近自己\n2027 我們海裡見',
@@ -1023,7 +1024,7 @@
       {
         id: 3,
         label: '海龜剪影與浪花',
-        src: 'img/3.jpeg',
+        src: 'img/3.jpg',
         bg: 'linear-gradient(155deg, #0e4f63 0%, #2b8391 48%, #98c5cb 100%)',
         slogan: '願你今年，游進溫柔的海',
         blessing: '願你今年，游進溫柔的海\n一起去看小琉球的海龜吧',
@@ -1031,7 +1032,7 @@
       {
         id: 5,
         label: '水下微距的珊瑚眼',
-        src: 'img/5.jpeg',
+        src: 'img/5.jpg',
         bg: 'linear-gradient(145deg, #1b3a4b 0%, #3d6b7c 55%, #a3b9c2 100%)',
         slogan: '細節裡，藏著整片海洋',
         blessing: '細節裡，藏著整片海洋\n願你被溫柔與奇遇包圍',
@@ -1039,7 +1040,7 @@
       {
         id: 6,
         label: '水面與水下的分界線',
-        src: 'img/6.jpeg',
+        src: 'img/6.jpg',
         bg: 'linear-gradient(180deg, #8ec5e0 0%, #1a6585 50%, #092c40 100%)',
         slogan: '跨出水面，就是新世界',
         blessing: '跨出水面，就是新世界\n祝你 2027 勇敢啟程',
@@ -1047,7 +1048,7 @@
       {
         id: 7,
         label: '夜潛手電筒光束',
-        src: 'img/7.jpeg',
+        src: 'img/7.jpg',
         bg: 'linear-gradient(160deg, #050d1a 0%, #132d46 60%, #4b728c 100%)',
         slogan: '就算在深處，也有光陪你',
         blessing: '就算在深處，也有光陪你\n願你的新年溫暖明亮',
@@ -1055,7 +1056,7 @@
       {
         id: 8,
         label: '潛水員同行背影',
-        src: 'img/8.jpeg',
+        src: 'img/8.jpg',
         bg: 'linear-gradient(150deg, #0f3f5c 0%, #266b8c 55%, #6da4bd 100%)',
         slogan: '最好的風景，是有人一起下水',
         blessing: '最好的風景，是有人一起下水\n謝謝你陪我走過這一年',
@@ -1063,7 +1064,7 @@
       {
         id: 9,
         label: '海面下的倒影信封感',
-        src: 'img/9.jpeg',
+        src: 'img/9.jpg',
         bg: 'linear-gradient(170deg, #113952 0%, #2e6d8a 50%, #a5cadb 100%)',
         slogan: '給你的 2027 海洋密語',
         blessing: '給你的 2027 海洋密語\n願平靜與好運與你同在',
@@ -1071,7 +1072,7 @@
       {
         id: 10,
         label: '潛水裝備靜物陳列',
-        src: 'img/10.jpeg',
+        src: 'img/10.jpg',
         bg: 'linear-gradient(145deg, #2d3e48 0%, #5c7685 55%, #cfd8dc 100%)',
         slogan: '準備好了，就出發',
         blessing: '準備好了，就出發\n2027 一起去探索更多蔚藍',
