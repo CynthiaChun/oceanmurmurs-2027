@@ -4,6 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>OceanMurmurs｜呼藍之間 2027 海洋信封賀卡</title>
+
+  <!-- 社群分享預覽 (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OceanMurmurs 呼藍之間" />
+  <meta property="og:title" content="寄出一封來自海裡的信封｜OceanMurmurs 2027" />
+  <meta property="og:description" content="挑一張藍色畫面、蓋上 3 枚潛水日誌印章，寫下想對潛伴說的話，透過 LINE 寄出專屬你的 2027 海洋祝福。" />
+  <meta property="og:url" content="https://cynthiachun.github.io/oceanmurmurs-2027/index.html" />
+  <meta property="og:image" content="https://cynthiachun.github.io/oceanmurmurs-2027/img/1.jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- 一般搜尋與部分平台備用 -->
+  <meta name="description" content="挑一張藍色畫面、蓋上 3 枚潛水日誌印章，寫下想對潛伴說的話，透過 LINE 寄出專屬你的 2027 海洋祝福。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="寄出一封來自海裡的信封｜OceanMurmurs 2027" />
+  <meta name="twitter:description" content="挑一張藍色畫面、蓋上 3 枚潛水日誌印章，寫下想對潛伴說的話，透過 LINE 寄出專屬你的 2027 海洋祝福。" />
+  <meta name="twitter:image" content="https://cynthiachun.github.io/oceanmurmurs-2027/img/1.jpeg" />
+
+  <!-- LIFF SDK（非 LINE 環境也會安全 fallback） -->
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
   <style>
     :root {
       --bg: #eef4f7;
@@ -109,12 +130,10 @@
     .screen::-webkit-scrollbar { display: none; }
     .screen.active { display: flex; }
 
-    #s-blessing.active,
-    #s-decorate.active {
+    #s-blessing.active {
       overflow: hidden;
     }
 
-    /* 印章頁專屬緊湊排版：避免輸入 To 後擠壓署名或把印章盤壓扁 */
     #s-decorate .step-title {
       margin-bottom: 10px;
       font-size: 16px;
@@ -124,8 +143,8 @@
       margin-bottom: 10px;
     }
     #s-decorate .photo-box {
-      aspect-ratio: 16 / 8;
-      max-height: 170px;
+      aspect-ratio: 16 / 7;
+      max-height: 142px;
     }
     #s-decorate .postcard-body {
       padding: 10px 14px 12px;
@@ -139,11 +158,6 @@
       height: 48px;
       padding: 6px;
     }
-    #s-decorate .card-to {
-      font-size: 12px;
-      margin-bottom: 4px;
-      min-height: 0;
-    }
     #s-decorate .card-msg {
       font-size: 12.5px;
       line-height: 1.5;
@@ -156,9 +170,20 @@
       flex-shrink: 0;
       margin-bottom: 8px;
     }
+
+    .decorate-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .decorate-scroll::-webkit-scrollbar { display: none; }
     #s-decorate .stamp-tray {
-      min-height: 140px;
-      margin-bottom: 8px;
+      flex: none;
+      overflow: visible;
+      min-height: 0;
+      margin-bottom: 0;
     }
     #s-decorate .btn-group {
       flex-shrink: 0;
@@ -189,7 +214,6 @@
       flex-shrink: 0;
     }
 
-    /* 小卡容器 */
     .postcard {
       background: var(--card);
       border-radius: var(--radius-lg);
@@ -252,7 +276,6 @@
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    /* 收件人稱呼 */
     .card-to {
       font-size: 13px;
       color: var(--ocean);
@@ -261,11 +284,8 @@
       font-weight: 500;
       min-height: 18px;
     }
-    .card-to:empty {
-      display: none;
-    }
+    .card-to:empty { display: none; }
 
-    /* 信封視覺（半弧缺口 + 抽卡動畫） */
     .envelope-stage {
       width: 286px;
       height: 356px;
@@ -340,13 +360,10 @@
       justify-content: center;
       padding: 36px 18px 18px;
       text-align: center;
-      /* 真正挖空上方半圓缺口，透出背後的卡片 */
       -webkit-mask-image: radial-gradient(circle 41px at 50% 0, transparent 40px, #000 41px);
       mask-image: radial-gradient(circle 41px at 50% 0, transparent 40px, #000 41px);
     }
-    .env-notch {
-      display: none;
-    }
+    .env-notch { display: none; }
     .env-seal {
       width: 62px;
       height: 62px;
@@ -436,16 +453,6 @@
       font-weight: 600;
     }
 
-    /* 隱藏預設醜醜的灰色捲軸（保留滑動功能） */
-    .no-scrollbar {
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-
-    /* 9張縮圖改為左右滑動輪播（置中放大 + 藍框選取） */
     .thumb-row {
       display: flex;
       gap: 12px;
@@ -459,9 +466,7 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
-    .thumb-row::-webkit-scrollbar {
-      display: none;
-    }
+    .thumb-row::-webkit-scrollbar { display: none; }
     .thumb {
       flex: 0 0 116px;
       aspect-ratio: 4 / 3;
@@ -507,7 +512,6 @@
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    /* 祝福語列表：自動吃滿上下剩餘空間，完全不會被遮住 */
     .blessing-list {
       flex: 1;
       min-height: 0;
@@ -521,7 +525,6 @@
     }
     .blessing-list::-webkit-scrollbar { display: none; }
 
-    /* 自訂祝福語輸入框 */
     .custom-blessing-box {
       background: rgba(255, 255, 255, 0.92);
       border: 1.5px solid #d7e4eb;
@@ -548,9 +551,7 @@
       outline: none;
       line-height: 1.5;
     }
-    .custom-blessing-box textarea:focus {
-      border-color: var(--ocean);
-    }
+    .custom-blessing-box textarea:focus { border-color: var(--ocean); }
 
     .blessing-card {
       background: rgba(255, 255, 255, 0.9);
@@ -581,7 +582,6 @@
     }
     .blessing-card.selected .b-tag { background: rgba(255, 255, 255, 0.18); color: #fff; }
 
-    /* 印章槽 */
     .stamp-slots {
       display: flex;
       justify-content: center;
@@ -616,7 +616,7 @@
       object-fit: contain;
       display: block;
     }
-    /* 印章選擇盤：只有 icon 區域滑動，上方卡片與下方按鈕都固定 */
+
     .stamp-tray {
       flex: 1;
       min-height: 0;
@@ -651,7 +651,6 @@
     .stamp-btn .label { font-size: 9.5px; color: var(--muted); }
     .stamp-btn.active { border-color: var(--ocean); background: #e6f2f7; }
 
-    /* 雙欄輸入：收件人 + 寄件人 */
     .name-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -674,12 +673,15 @@
       outline: none;
       background: #fff;
     }
-    .name-row input:focus {
-      border-color: var(--ocean);
-    }
+    .name-row input:focus { border-color: var(--ocean); }
 
-    .card-msg { font-size: 14px; line-height: 1.8; color: var(--deep); white-space: pre-line; margin-bottom: 10px; }
-    .card-sign { font-size: 12.5px; color: var(--muted); letter-spacing: 0.08em; }
+    .card-msg {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--deep);
+      white-space: pre-line;
+      margin-bottom: 10px;
+    }
 
     .cta-panel {
       background: rgba(255, 255, 255, 0.92);
@@ -705,7 +707,6 @@
     }
     .cta-link:last-child { margin-bottom: 0; }
 
-    /* 自訂訊息提示框（取代 alert） */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -739,6 +740,7 @@
       color: #364b58;
       white-space: pre-line;
       margin-bottom: 18px;
+      word-break: break-word;
     }
   </style>
 </head>
@@ -773,14 +775,14 @@
       <p class="intro-copy">
         挑一張想收藏的藍色畫面，<br />
         蓋上 3 枚你的潛水日誌印章，<br />
-        寫下收件人姓名（也可留白），把祝福寄給想一起下水的人。
+        寫下收件姓名，把祝福寄給想一起下水的人。
       </p>
       <div class="btn-group">
         <button class="btn" onclick="go('s-photo')">開始製作信封賀卡</button>
       </div>
     </section>
 
-    <!-- 畫面 2：選圖（9款畫面） -->
+    <!-- 畫面 2：選圖 -->
     <section id="s-photo" class="screen">
       <div class="step-badge">STEP 01 / 04</div>
       <div class="step-title">選擇你喜歡的海洋畫面</div>
@@ -851,18 +853,20 @@
         </div>
       </div>
 
-      <div class="name-grid">
-        <div class="name-row">
-          <label for="recipient-input">寫給誰（可留白）</label>
-          <input id="recipient-input" type="text" value="" oninput="updateRecipient(this.value)" placeholder="例：Dear 小美" />
+      <div class="decorate-scroll">
+        <div class="name-grid">
+          <div class="name-row">
+            <label for="recipient-input">寫給誰（可留白）</label>
+            <input id="recipient-input" type="text" value="" oninput="updateRecipient(this.value)" placeholder="例：Dear 小美" />
+          </div>
+          <div class="name-row">
+            <label for="sender-input">信封署名</label>
+            <input id="sender-input" type="text" value="" oninput="updateSender(this.value)" placeholder="將自動帶入 LINE 名稱" />
+          </div>
         </div>
-        <div class="name-row">
-          <label for="sender-input">信封署名</label>
-          <input id="sender-input" type="text" value="" oninput="updateSender(this.value)" placeholder="將自動帶入 LINE 名稱" />
-        </div>
-      </div>
 
-      <div class="stamp-tray" id="stamp-tray"></div>
+        <div class="stamp-tray" id="stamp-tray"></div>
+      </div>
 
       <div class="btn-group">
         <button class="btn" id="btn-to-preview" disabled onclick="go('s-preview')">請再選 3 枚印章</button>
@@ -889,12 +893,13 @@
         </div>
       </div>
       <div class="btn-group">
-        <button class="btn btn-line" onclick="shareToLine()">用 LINE 傳送祝福（測試）</button>
+        <button class="btn btn-line" id="btn-share-line" onclick="shareToLine()">用 LINE 傳送祝福</button>
+        <button class="btn btn-soft" onclick="copyShareLink()">複製信封連結（IG / Threads 貼文用）</button>
         <button class="btn btn-soft" onclick="go('s-decorate')">返回調整</button>
       </div>
     </section>
 
-    <!-- 畫面 6：送出成功（信封套卡視角） -->
+    <!-- 畫面 6：送出成功 -->
     <section id="s-sent" class="screen">
       <div class="step-badge">SENT</div>
       <div class="step-title">你的祝福已裝入信封傳遞成功<br />點擊下方按鈕，傳送更多祝福</div>
@@ -917,17 +922,21 @@
       </div>
 
       <div class="cta-panel">
-        <h4>🫧 謝謝分享｜2027 潛水活動搶先看</h4>
-        <div class="cta-link" onclick="showModal('呼吸與中性浮力小團', '正式上線後連結：呼吸與中性浮力工作坊報名頁')">
-          <span>呼吸與中性浮力小團（優先席）</span><span>→</span>
+        <h4>謝謝分享｜2027 潛水活動搶先看</h4>
+        <div class="cta-link" onclick="location.href='buoyancy_workshop.html'">
+          <span>1. 4 人限定｜呼吸與中性浮力工作坊</span><span>→</span>
         </div>
-        <div class="cta-link" onclick="showModal('OW / AOW 課程與潛旅', '正式上線後連結：OW / AOW 課程與小琉球潛旅報名頁')">
-          <span>OW / AOW 課程與小琉球潛旅</span><span>→</span>
+        <div class="cta-link" onclick="openOfficialLine()">
+          <span>2. 考照課程（OW、AOW、救援）／潛旅／工作坊 等諮詢</span><span>→</span>
+        </div>
+        <div class="cta-link" onclick="openNotifyModal()">
+          <span>3. 搶先接收 2027 活動通知</span><span>→</span>
         </div>
       </div>
 
       <div class="btn-group">
         <button class="btn" onclick="go('s-received')">模擬好友收到信封（拆封頁）</button>
+        <button class="btn btn-soft" onclick="copyShareLink()">複製這張信封連結</button>
         <button class="btn btn-soft" onclick="restart()">製作下一張</button>
       </div>
     </section>
@@ -975,15 +984,15 @@
           </div>
         </div>
         <div class="cta-panel">
-          <h4>🌊 一起把 2027 留給大海</h4>
-          <div class="cta-link" onclick="showModal('呼吸與浮力工作坊', '正式上線後連結：呼吸與浮力工作坊報名頁')">
-            <span>1. 呼吸與浮力工作坊</span><span>→</span>
+          <h4>一起把 2027 留給大海</h4>
+          <div class="cta-link" onclick="location.href='buoyancy_workshop.html'">
+            <span>1. 呼吸與中性浮力工作坊</span><span>→</span>
           </div>
-          <div class="cta-link" onclick="showModal('考照／小琉球潛旅諮詢', '正式上線後連結：考照與小琉球潛旅諮詢表單')">
-            <span>2. 考照／小琉球潛旅諮詢</span><span>→</span>
+          <div class="cta-link" onclick="openOfficialLine()">
+            <span>2. 考照課程（OW、AOW、救援）與潛旅諮詢</span><span>→</span>
           </div>
-          <div class="cta-link" onclick="showModal('加入 OceanMurmurs LINE', '正式上線後連結：官方 LINE 帳號')">
-            <span>3. 加入 LINE 領活動通知</span><span>→</span>
+          <div class="cta-link" onclick="openNotifyModal()">
+            <span>3. 加入 Email / LINE 領活動通知</span><span>→</span>
           </div>
         </div>
         <div class="btn-group">
@@ -1002,81 +1011,67 @@
     </div>
   </div>
 
+  <!-- 搶先接收 2027 活動通知彈窗 -->
+  <div class="modal-overlay" id="notify-modal">
+    <div class="modal-box" style="text-align: left;">
+      <div class="modal-title" style="text-align: center;">搶先接收 2027 活動通知</div>
+      <div class="name-row" style="margin-bottom: 12px;">
+        <label for="notify-email">你的 Email</label>
+        <input id="notify-email" type="email" placeholder="example@gmail.com" />
+      </div>
+      <div style="font-size: 11px; color: var(--muted); margin-bottom: 8px;">有興趣的活動（可複選）</div>
+      <div style="display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; padding-right: 4px; margin-bottom: 18px; font-size: 13px; color: var(--ink);">
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" name="interest" value="主題工作坊" />
+          <span>主題工作坊</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" name="interest" value="體驗潛水" />
+          <span>體驗潛水</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" name="interest" value="證照課程" />
+          <span>證照課程</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" name="interest" value="Fun Dive" />
+          <span>Fun Dive</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" name="interest" value="水肺複習課程" />
+          <span>水肺複習課程</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" name="interest" value="國內外潛水旅遊" />
+          <span>國內外潛水旅遊 (學員限定)</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" name="interest" value="跨界聯名潛旅" />
+          <span>跨界聯名潛旅 (學員限定)</span>
+        </label>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button class="btn" onclick="submitNotifyForm()">送出，海裡見</button>
+        <button class="btn btn-soft" onclick="closeNotifyModal()">先不用</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // 對應 img 資料夾的 9 張照片（1, 2, 3, 5, 6, 7, 8, 9, 10）
+    // ====== 需依實際上線設定調整 ======
+    const LIFF_ID = '2013414382-ONdOTq4r'; // 例：'2000000000-AbCdEfGh'，留空則走一般瀏覽器分享
+    const OFFICIAL_LINE_URL = 'https://line.me/R/ti/p/@898yqsqi';
+
     const CARDS = [
-      {
-        id: 1,
-        label: '靜止的藍洞光柱',
-        src: 'img/1.jpeg',
-        bg: 'linear-gradient(160deg, #071e30 0%, #1d5375 55%, #7ea9be 100%)',
-        slogan: 'Inhale Blue, Exhale 2027',
-        blessing: 'Inhale Blue, Exhale 2027\n願你新的一年自在呼吸',
-      },
-      {
-        id: 2,
-        label: '氣泡上升的階梯',
-        src: 'img/2.jpeg',
-        bg: 'linear-gradient(180deg, #2d7aa0 0%, #0d3b59 55%, #071c2b 100%)',
-        slogan: '讓每一次吐氣，都更靠近自己',
-        blessing: '讓每一次吐氣，都更靠近自己\n2027 我們海裡見',
-      },
-      {
-        id: 3,
-        label: '海龜剪影與浪花',
-        src: 'img/3.jpeg',
-        bg: 'linear-gradient(155deg, #0e4f63 0%, #2b8391 48%, #98c5cb 100%)',
-        slogan: '願你今年，游進溫柔的海',
-        blessing: '願你今年，游進溫柔的海\n一起去看小琉球的海龜吧',
-      },
-      {
-        id: 5,
-        label: '水下微距的珊瑚眼',
-        src: 'img/5.jpeg',
-        bg: 'linear-gradient(145deg, #1b3a4b 0%, #3d6b7c 55%, #a3b9c2 100%)',
-        slogan: '細節裡，藏著整片海洋',
-        blessing: '細節裡，藏著整片海洋\n願你被溫柔與奇遇包圍',
-      },
-      {
-        id: 6,
-        label: '水面與水下的分界線',
-        src: 'img/6.jpeg',
-        bg: 'linear-gradient(180deg, #8ec5e0 0%, #1a6585 50%, #092c40 100%)',
-        slogan: '跨出水面，就是新世界',
-        blessing: '跨出水面，就是新世界\n祝你 2027 勇敢啟程',
-      },
-      {
-        id: 7,
-        label: '夜潛手電筒光束',
-        src: 'img/7.jpeg',
-        bg: 'linear-gradient(160deg, #050d1a 0%, #132d46 60%, #4b728c 100%)',
-        slogan: '就算在深處，也有光陪你',
-        blessing: '就算在深處，也有光陪你\n願你的新年溫暖明亮',
-      },
-      {
-        id: 8,
-        label: '潛水員同行背影',
-        src: 'img/8.jpeg',
-        bg: 'linear-gradient(150deg, #0f3f5c 0%, #266b8c 55%, #6da4bd 100%)',
-        slogan: '最好的風景，是有人一起下水',
-        blessing: '最好的風景，是有人一起下水\n謝謝你陪我走過這一年',
-      },
-      {
-        id: 9,
-        label: '海面下的倒影信封感',
-        src: 'img/9.jpeg',
-        bg: 'linear-gradient(170deg, #113952 0%, #2e6d8a 50%, #a5cadb 100%)',
-        slogan: '給你的 2027 海洋密語',
-        blessing: '給你的 2027 海洋密語\n願平靜與好運與你同在',
-      },
-      {
-        id: 10,
-        label: '潛水裝備靜物陳列',
-        src: 'img/10.jpeg',
-        bg: 'linear-gradient(145deg, #2d3e48 0%, #5c7685 55%, #cfd8dc 100%)',
-        slogan: '準備好了，就出發',
-        blessing: '準備好了，就出發\n2027 一起去探索更多蔚藍',
-      },
+      { id: 1, label: '靜止的藍洞光柱', src: 'img/1.jpeg', bg: 'linear-gradient(160deg, #071e30 0%, #1d5375 55%, #7ea9be 100%)', slogan: 'Inhale Blue, Exhale 2027', blessing: 'Inhale Blue, Exhale 2027\n願你新的一年自在呼吸' },
+      { id: 2, label: '氣泡上升的階梯', src: 'img/2.jpeg', bg: 'linear-gradient(180deg, #2d7aa0 0%, #0d3b59 55%, #071c2b 100%)', slogan: '讓每一次吐氣，都更靠近自己', blessing: '讓每一次吐氣，都更靠近自己\n2027 我們海裡見' },
+      { id: 3, label: '海龜剪影與浪花', src: 'img/3.jpeg', bg: 'linear-gradient(155deg, #0e4f63 0%, #2b8391 48%, #98c5cb 100%)', slogan: '願你今年，游進溫柔的海', blessing: '願你今年，游進溫柔的海\n一起去看小琉球的海龜吧' },
+      { id: 5, label: '水下微距的珊瑚眼', src: 'img/5.jpeg', bg: 'linear-gradient(145deg, #1b3a4b 0%, #3d6b7c 55%, #a3b9c2 100%)', slogan: '細節裡，藏著整片海洋', blessing: '細節裡，藏著整片海洋\n願你被溫柔與奇遇包圍' },
+      { id: 6, label: '水面與水下的分界線', src: 'img/6.jpeg', bg: 'linear-gradient(180deg, #8ec5e0 0%, #1a6585 50%, #092c40 100%)', slogan: '跨出水面，就是新世界', blessing: '跨出水面，就是新世界\n祝你 2027 勇敢啟程' },
+      { id: 7, label: '夜潛手電筒光束', src: 'img/7.jpeg', bg: 'linear-gradient(160deg, #050d1a 0%, #132d46 60%, #4b728c 100%)', slogan: '就算在深處，也有光陪你', blessing: '就算在深處，也有光陪你\n願你的新年溫暖明亮' },
+      { id: 8, label: '潛水員同行背影', src: 'img/8.jpeg', bg: 'linear-gradient(150deg, #0f3f5c 0%, #266b8c 55%, #6da4bd 100%)', slogan: '最好的風景，是有人一起下水', blessing: '最好的風景，是有人一起下水\n謝謝你陪我走過這一年' },
+      { id: 9, label: '海面下的倒影信封感', src: 'img/9.jpeg', bg: 'linear-gradient(170deg, #113952 0%, #2e6d8a 50%, #a5cadb 100%)', slogan: '給你的 2027 海洋密語', blessing: '給你的 2027 海洋密語\n願平靜與好運與你同在' },
+      { id: 10, label: '潛水裝備靜物陳列', src: 'img/10.jpeg', bg: 'linear-gradient(145deg, #2d3e48 0%, #5c7685 55%, #cfd8dc 100%)', slogan: '準備好了，就出發', blessing: '準備好了，就出發\n2027 一起去探索更多蔚藍' },
     ];
 
     const EXTRA_BLESSINGS = [
@@ -1084,7 +1079,6 @@
       '祝你有個歡欣美好的\n歲末佳節',
     ];
 
-    // 對應 icon 資料夾裡的專屬線條插畫印章
     const STAMPS = [
       { id: 'SeaTurtle', src: 'icon/SeaTurtle.png', name: '海龜' },
       { id: 'RisingBubbles', src: 'icon/RisingBubbles.png', name: '氣泡' },
@@ -1110,6 +1104,13 @@
       stamps: [],
       recipient: '',
       sender: 'OceanMurmurs 潛伴',
+      senderEdited: false,
+    };
+
+    const liffStatus = {
+      ready: false,
+      inClient: false,
+      profileName: '',
     };
 
     let modalCallback = null;
@@ -1128,6 +1129,39 @@
         modalCallback = null;
         fn();
       }
+    }
+
+    function openOfficialLine() {
+      window.open(OFFICIAL_LINE_URL, '_blank', 'noopener,noreferrer');
+    }
+
+    function openNotifyModal() {
+      document.getElementById('notify-modal').classList.add('show');
+    }
+
+    function closeNotifyModal() {
+      document.getElementById('notify-modal').classList.remove('show');
+    }
+
+    function submitNotifyForm() {
+      const email = document.getElementById('notify-email').value.trim();
+      const interests = Array.from(document.querySelectorAll('#notify-modal input[name="interest"]:checked'))
+        .map(el => el.value);
+
+      if (!email || !email.includes('@')) {
+        showModal('Email 格式不對喔', '請輸入正確的 Email，方便我們寄送 2027 活動通知。');
+        return;
+      }
+
+      const interestText = interests.length ? interests.join('、') : '2027 所有活動通知';
+      closeNotifyModal();
+      document.getElementById('notify-email').value = '';
+      document.querySelectorAll('#notify-modal input[name="interest"]').forEach(el => { el.checked = false; });
+
+      showModal(
+        '已收到你的登記',
+        `Email：${email}\n關注項目：${interestText}\n\n有新梯次或潛旅消息時，會第一時間通知你！`
+      );
     }
 
     function spawnBubbles() {
@@ -1179,15 +1213,12 @@
         row.appendChild(el);
       });
 
-      // 左右滑動時，偵測最接近正中央的縮圖並放大
       let scrollTimer = null;
       row.addEventListener('scroll', () => {
         updateCenterThumb();
         clearTimeout(scrollTimer);
         scrollTimer = setTimeout(updateCenterThumb, 60);
       });
-
-      selectCard(0);
     }
 
     function updateCenterThumb() {
@@ -1217,7 +1248,7 @@
       img.style.display = 'block';
       img.src = c.src;
       document.getElementById('select-photo-slogan').textContent = c.slogan;
-      document.getElementById('select-photo-label').textContent = `圖 ${c.id}｜${c.label}`;
+      document.getElementById('select-photo-label').textContent = `${c.id}｜${c.label}`;
       document.querySelectorAll('.thumb').forEach((t, i) => t.classList.toggle('selected', i === idx));
     }
 
@@ -1305,6 +1336,7 @@
     }
 
     function updateSender(val) {
+      state.senderEdited = true;
       state.sender = val.trim() || 'OceanMurmurs 潛伴';
       document.getElementById('dec-sign').textContent = `- ${state.sender} -`;
     }
@@ -1358,15 +1390,215 @@
       }, 420);
     }
 
-    function shareToLine() {
-      const toLine = state.recipient ? `給：${state.recipient}\n` : '';
-      showModal(
-        'LINE 分享測試',
-        `${toLine}來自 ${state.sender} 的海洋信封賀卡：\n` +
-        `「${state.blessingText.replace(/\n/g, ' ')}」\n` +
-        `潛水印章：${state.stamps.map(s => s.name).join('、')}`,
-        () => go('s-sent')
-      );
+    // ====== 分享參數與雙軌分享 ======
+    function buildShareUrl() {
+      const base = `${location.origin}${location.pathname}`;
+      const card = CARDS[state.cardIdx] || CARDS[0];
+      const params = new URLSearchParams({
+        view: 'received',
+        card: String(card.id),
+        msg: (state.blessingText || '').slice(0, 120),
+        stamps: state.stamps.map(s => s.id).join(','),
+        to: state.recipient || '',
+        from: state.sender || 'OceanMurmurs 潛伴',
+      });
+      return `${base}?${params.toString()}`;
+    }
+
+    function buildLineShareText(shareUrl) {
+      const lines = [];
+      if (state.recipient) lines.push(`To ${state.recipient}`);
+      lines.push(`來自 ${state.sender} 的 2027 海洋信封賀卡：`);
+      lines.push(`「${state.blessingText.replace(/\n/g, ' / ')}」`);
+      if (state.stamps.length) {
+        lines.push(`印章：${state.stamps.map(s => s.name).join('、')}`);
+      }
+      lines.push(shareUrl);
+      return lines.join('\n');
+    }
+
+    async function copyShareLink() {
+      const shareUrl = buildShareUrl();
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showModal('已複製信封連結', `可貼到 IG / Threads 限動或貼文：\n\n${shareUrl}`);
+      } catch {
+        showModal('請手動複製連結', shareUrl);
+      }
+    }
+
+    function buildFlexMessage(shareUrl) {
+      const card = CARDS[state.cardIdx] || CARDS[0];
+      const baseDir = new URL('.', location.href).href;
+      const heroUrl = new URL(card.src, baseDir).href;
+      const logoUrl = new URL('logo/OM_logo_B.png', baseDir).href;
+      const stampNames = state.stamps.map(s => s.name).join('・') || '海洋印章';
+
+      return {
+        type: 'flex',
+        altText: `${state.sender} 寄來一封 2027 海洋信封賀卡`,
+        contents: {
+          type: 'bubble',
+          hero: {
+            type: 'image',
+            url: heroUrl,
+            size: 'full',
+            aspectRatio: '4:3',
+            aspectMode: 'cover',
+          },
+          body: {
+            type: 'box',
+            layout: 'vertical',
+            spacing: 'sm',
+            contents: [
+              {
+                type: 'box',
+                layout: 'horizontal',
+                contents: [
+                  { type: 'image', url: logoUrl, size: 'xxs', aspectMode: 'fit', flex: 0 },
+                  {
+                    type: 'text',
+                    text: 'OCEANMURMURS',
+                    size: 'xs',
+                    color: '#1b5c78',
+                    weight: 'bold',
+                    margin: 'sm',
+                  },
+                ],
+              },
+              ...(state.recipient ? [{
+                type: 'text',
+                text: `To ${state.recipient}`,
+                size: 'sm',
+                color: '#1b5c78',
+                weight: 'bold',
+              }] : []),
+              {
+                type: 'text',
+                text: state.blessingText,
+                size: 'md',
+                color: '#0b2c40',
+                wrap: true,
+              },
+              {
+                type: 'text',
+                text: `印章：${stampNames} | From ${state.sender}`,
+                size: 'xs',
+                color: '#607380',
+                wrap: true,
+              },
+            ],
+          },
+          footer: {
+            type: 'box',
+            layout: 'vertical',
+            contents: [
+              {
+                type: 'button',
+                style: 'primary',
+                color: '#0b2c40',
+                action: { type: 'uri', label: '拆開海洋信封', uri: shareUrl },
+              },
+            ],
+          },
+        },
+      };
+    }
+
+    async function shareToLine() {
+      const shareUrl = buildShareUrl();
+      const text = buildLineShareText(shareUrl);
+
+      syncEnvelopes();
+      go('s-sent');
+
+      // 1. LINE 內建 LIFF 且支援 shareTargetPicker：優先走原生卡片分享
+      if (liffStatus.ready && liffStatus.inClient && window.liff?.isApiAvailable?.('shareTargetPicker')) {
+        try {
+          const flex = buildFlexMessage(shareUrl);
+          const res = await window.liff.shareTargetPicker([flex]);
+          if (res) {
+            showModal('已透過 LINE 送出', '你的海洋信封已傳送給好友。');
+            return;
+          }
+        } catch (err) {
+          console.warn('shareTargetPicker fallback:', err);
+        }
+      }
+
+      // 2. 一般瀏覽器 / IG / Threads 導流：走 line.me 分享
+      const lineSchemeUrl = `https://line.me/R/msg/text/?${encodeURIComponent(text)}`;
+      const opened = window.open(lineSchemeUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        showModal(
+          '已準備好分享內容',
+          '若未自動開啟 LINE，已複製祝福與連結，可直接貼到聊天室：\n\n' + text
+        );
+      }
+    }
+
+    function applyUrlParams() {
+      const q = new URLSearchParams(location.search);
+      const cardId = q.get('card');
+      if (!cardId) return false;
+
+      const idx = CARDS.findIndex(c => String(c.id) === String(cardId));
+      state.cardIdx = idx >= 0 ? idx : 0;
+
+      const msg = q.get('msg');
+      if (msg) state.blessingText = msg.slice(0, 120);
+
+      const stampIds = (q.get('stamps') || '')
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean)
+        .slice(0, 3);
+      state.stamps = stampIds
+        .map(id => STAMPS.find(s => s.id === id))
+        .filter(Boolean);
+
+      state.recipient = (q.get('to') || '').trim();
+      const from = (q.get('from') || '').trim();
+      if (from) {
+        state.sender = from;
+        state.senderEdited = true;
+      }
+
+      const recInput = document.getElementById('recipient-input');
+      const sndInput = document.getElementById('sender-input');
+      if (recInput) recInput.value = state.recipient;
+      if (sndInput) sndInput.value = state.sender;
+
+      if (q.get('view') === 'received') {
+        go('s-received');
+        return true;
+      }
+      return false;
+    }
+
+    async function initLiffQuietly() {
+      if (!LIFF_ID || !window.liff) return;
+      try {
+        await window.liff.init({ liffId: LIFF_ID });
+        liffStatus.ready = true;
+        liffStatus.inClient = window.liff.isInClient();
+
+        if (liffStatus.inClient && window.liff.isLoggedIn()) {
+          const profile = await window.liff.getProfile();
+          liffStatus.profileName = profile.displayName || '';
+          if (liffStatus.profileName && !state.senderEdited) {
+            state.sender = liffStatus.profileName;
+            const sndInput = document.getElementById('sender-input');
+            if (sndInput) sndInput.value = state.sender;
+            document.getElementById('dec-sign').textContent = `- ${state.sender} -`;
+          }
+        }
+      } catch (err) {
+        console.warn('LIFF init skipped:', err);
+      }
     }
 
     function restart() {
@@ -1380,6 +1612,11 @@
     spawnBubbles();
     initThumbs();
     initStamps();
+    const openedAsReceiver = applyUrlParams();
+    if (!openedAsReceiver) {
+      selectCard(0);
+    }
+    initLiffQuietly();
   </script>
 </body>
 </html>

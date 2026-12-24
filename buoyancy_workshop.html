@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>呼吸與中性浮力工作坊｜OceanMurmurs 呼藍之間</title>
+  <!-- 工作坊社群分享預覽 (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OceanMurmurs 呼藍之間" />
+  <meta property="og:title" content="呼吸與中性浮力工作坊｜小琉球 2027/1/16–17 首梯（限額 4 人）" />
+  <meta property="og:description" content="2 天 4 單元實戰特訓＋AI 輔助動作分析＋PADI 教練大豪（1,000+ 學員經驗）。首發 NT$ 6,000 起，第 5 位起候補，立即看課綱與報名。" />
+  <meta property="og:url" content="https://cynthiachun.github.io/oceanmurmurs-2027/buoyancy_workshop.html" />
+  <meta property="og:image" content="https://cynthiachun.github.io/oceanmurmurs-2027/img/og-workshop.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="OceanMurmurs 呼藍之間 呼吸與中性浮力工作坊主視覺" />
+
+  <!-- 搜尋與其他平台備用 -->
+  <meta name="description" content="2 天 4 支實戰呼吸與中性浮力工作坊｜小琉球首梯 2027/1/16-17。由帶過 1,000+ 位學員的 PADI 教練大豪親授，結合 AI 輔助動作分析與限額 4 人精緻小班。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="呼吸與中性浮力工作坊｜小琉球 2027/1/16–17 首梯（限額 4 人）" />
+  <meta name="twitter:description" content="2 天 4 單元實戰特訓＋AI 輔助動作分析＋PADI 教練大豪（1,000+ 學員經驗）。首發 NT$ 6,000 起，第 5 位起候補。" />
+  <meta name="twitter:image" content="https://cynthiachun.github.io/oceanmurmurs-2027/img/og-workshop.jpg" />
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #020d1c;
+      --bg-mid: #041629;
+      --bg-surface: #07213b;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #07213b 0%, #041629 22%, #020d1c 65%, #01050d 100%);
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .serif {
+      font-family: 'Noto Serif TC', serif;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .glass-card {
+      background: rgba(10, 25, 47, 0.62);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      transition: all 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.42);
+      transform: translateY(-3px);
+    }
+    .caustics {
+      background: radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.22) 0%, rgba(14, 165, 233, 0.06) 45%, transparent 75%);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .bubble-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bubble {
+      position: absolute;
+      bottom: -40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), rgba(56,189,248,0.18));
+      border: 1px solid rgba(56,189,248,0.22);
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      15% { opacity: 0.55; }
+      90% { opacity: 0.35; }
+      100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+  </style>
+
+  <!-- AI 與搜尋引擎結構化資料 (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Course",
+        "name": "呼吸與中性浮力工作坊｜OceanMurmurs 呼藍之間",
+        "description": "2 天 4 單元實戰呼吸與中性浮力工作坊（學科 1–2h＋泳池 1–2h＋開放水域 2 支，視海況加入頂流模擬）。由帶過 1,000+ 位學員的 PADI 教練大豪親授，結合 AI 輔助動作分析，嚴格限額 4 人精緻小班，第 5 位起候補。",
+        "provider": {
+          "@type": "Organization",
+          "name": "OceanMurmurs 呼藍之間",
+          "sameAs": [
+            "https://www.instagram.com/oceanmurmurs_tw/",
+            "https://www.threads.net/@oceanmurmurs_tw"
+          ]
+        },
+        "url": "https://cynthiachun.github.io/oceanmurmurs-2027/buoyancy_workshop.html",
+        "offers": {
+          "@type": "Offer",
+          "price": "6000",
+          "priceCurrency": "TWD",
+          "availability": "https://schema.org/LimitedAvailability",
+          "url": "https://cynthiachun.github.io/oceanmurmurs-2027/buoyancy_workshop.html#register",
+          "category": "首發優惠價（包含氣瓶費、配重、全套裝備租借、教練費、海域險、AI 動作分析費用、技巧矯正費用；需加購配合住宿 NT$ 1,000–2,500/人）"
+        },
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "onsite",
+          "startDate": "2027-01-16",
+          "endDate": "2027-01-17",
+          "location": {
+            "@type": "Place",
+            "name": "小琉球",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "琉球鄉",
+              "addressRegion": "屏東縣",
+              "addressCountry": "TW"
+            }
+          },
+          "instructor": {
+            "@type": "Person",
+            "name": "大豪",
+            "description": "PADI 教學系統教練，6+ 年教學經驗，累計指導超過 1,000 位學員。"
+          },
+          "maximumAttendeeCapacity": 4
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "剛拿到 OW、氣瓶數不多適合參加嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。在代償動作與錯誤配重習慣定型之前進行修正，學習效率通常最高。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "費用已經包含裝備跟氣瓶了嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "已包含氣瓶費、配重、全套裝備租借、教練費、海域險、AI 動作分析費用與技巧矯正費用。需另加購配合住宿（NT$ 1,000–2,500 / 人）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "超過 4 個人報名怎麼辦？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本梯嚴格限額 4 位正取（以完成 LINE Pay 付款順序為準）。第 5 位起系統會自動排入候補名單，無需先行付款，有釋出或開立新梯次時會依序通知。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "AI 輔助分析會給什麼？需要另外加價嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不需另外加價，已包含在工作坊內。課後會提供水下錄影＋AI 動作拆解報告、踢動／Trim 角度建議、客製化動作優化與線上講義／小工具。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "上完課之後有什麼延伸福利？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "你會成為 OceanMurmurs 呼藍之間的永久會員，可優先報名國內外潛旅等學員限定活動，並享有裝備購買諮詢與專屬優惠。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "為什麼第一梯過後可能會調漲？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "我們會依據每一梯學員的實測回饋持續優化 AI 分析指標、講義與工具，後續梯次將隨新增教材與進階分析模組擴充，逐步調整定價（第 2 梯 NT$ 7,500，正式標準定價區間 NT$ 10,000–12,000）。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="relative antialiased selection:bg-sky-500 selection:text-white">
+  <div class="bubble-bg" id="bubbles"></div>
+
+  <!-- 區塊 0｜置頂導覽列 -->
+  <header class="sticky top-0 z-50 bg-slate-950/75 backdrop-blur-md border-b border-sky-900/40">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="index.html" class="text-xs text-sky-300/90 hover:text-sky-200 border border-sky-800/70 bg-slate-900/70 px-2.5 py-1 rounded-full whitespace-nowrap transition">
+          ← 返回信封賀卡
+        </a>
+        <div class="flex items-center gap-2 min-w-0">
+          <img src="logo/OM_logo_W.png" alt="OM" class="w-6 h-6 object-contain shrink-0" onerror="this.style.display='none'" />
+          <span class="font-bold tracking-wider text-sm text-white truncate">OceanMurmurs</span>
+          <!--<span class="hidden sm:inline text-xs text-sky-400/80 whitespace-nowrap">呼藍之間</span>-->
+        </div>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-5 text-xs text-slate-300">
+        <a href="#pain" class="hover:text-sky-300 transition">痛點檢測</a>
+        <a href="#simulator" class="hover:text-sky-300 transition">耗氣模擬器</a>
+        <a href="#ai-value" class="hover:text-sky-300 transition">AI 動作分析</a>
+        <a href="#curriculum" class="hover:text-sky-300 transition">課綱與行程</a>
+        <a href="#coach" class="hover:text-sky-300 transition">教練介紹</a>
+        <a href="#reviews" class="hover:text-sky-300 transition">學員心得</a>
+        <a href="#faq" class="hover:text-sky-300 transition">常見問題</a>
+      </nav>
+
+      <a href="#register" class="bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold px-3.5 py-2 rounded-full text-xs whitespace-nowrap transition shadow-lg shadow-sky-500/20">
+        LINE Pay 報名｜1/16-17 首梯
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- 區塊 1｜首屏主視覺 Hero -->
+    <section class="relative overflow-hidden py-20 lg:py-28 px-4 caustics border-b border-sky-900/30">
+      <div class="max-w-5xl mx-auto text-center relative z-10">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-950/70 border border-sky-500/30 text-sky-300 text-xs font-medium tracking-wider mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          2027/1/16–17 小琉球首梯｜限額 4 人
+        </div>
+
+        <h1 class="serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6">
+          在海裡，最好的呼吸不是用力，<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-200 to-emerald-300">
+            而是學會歸零。
+          </span>
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+          2 天 3 支實戰呼吸與中性浮力工作坊<br />
+          由帶過 <strong class="text-white">1,000+ 位學員的 PADI 大豪教練</strong> 親授，結合 <strong class="text-sky-300">AI 輔助動作分析</strong><br />
+          把耗氣快、浮力飄與踢動代償一次拆解。
+        </p>
+
+        <!-- 重點膠囊 -->
+        <div class="flex flex-wrap justify-center gap-2.5 text-xs mono mb-10">
+          <span class="px-3 py-1.5 rounded-lg bg-slate-900/70 border border-slate-700/80 text-sky-200">2 天｜小琉球</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-900/70 border border-slate-700/80 text-sky-200">學科＋泳池＋開放水域｜共 3 支</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-900/70 border border-slate-700/80 text-emerald-300">AI 動作拆解報告</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-900/70 border border-amber-500/40 text-amber-300">NT$ 6,000（<s>原價 12,000</s>）</span>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="#register" class="bg-gradient-to-r from-sky-400 to-emerald-400 hover:from-sky-300 hover:to-emerald-300 text-slate-950 font-bold px-7 py-3.5 rounded-xl text-sm sm:text-base transition shadow-xl shadow-sky-500/20">
+            LINE Pay 立即卡位
+          </a>
+          <a href="#ai-value" class="bg-slate-900/80 hover:bg-slate-800 text-sky-300 border border-sky-500/30 font-semibold px-7 py-3.5 rounded-xl text-sm sm:text-base transition">
+            先看課綱與 AI 分析
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 2｜痛點共鳴與自我檢測 -->
+    <section id="pain" class="scroll-mt-20 py-20 px-4 max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="mono text-xs tracking-widest text-sky-400 uppercase">Self-Check</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">你是不是也卡在「有證照，卻潛得很累」？</h2>
+        <p class="text-slate-400 text-sm mt-2">多數潛水員不是不努力，而是還沒把呼吸節奏、配重與裝備貼合度一次校準。</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6 border-t-4 border-t-amber-400">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400 mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" />
+              <path d="M9.6 4.6A2 2 0 1 1 11 8H2" />
+              <path d="M12.6 19.4A2 2 0 1 0 14 16H2" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">耗氣快、撐不到潛伴一半</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            呼吸過快過淺、死腔殘留或憋氣，導致喘、口乾、頭痛與提早返航。
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 border-t-4 border-t-rose-400">
+          <div class="w-10 h-10 rounded-xl bg-rose-400/10 border border-rose-400/25 flex items-center justify-center text-rose-400 mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 17l6-6 4 4 8-8" />
+              <path d="M17 7h4v4" />
+              <path d="M3 12l5 5 5-5 8 5" opacity="0.45" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">浮力像坐雲霄飛車</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            BCD 充洩氣與肺部微調分工混亂，或裝備不貼合、配重失準，始終找不到穩定深度。
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 border-t-4 border-t-sky-400">
+          <div class="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-400 mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+              <path d="M7 22h9" />
+              <path d="M11 19l-2 3" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">動作多、海底容易揚沙</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            划手、碎踢與核心不穩，拍照靠近生物前就先被水流或浮力帶走。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 2.5｜互動式氣瓶續航模擬器 -->
+    <section id="simulator" class="scroll-mt-20 py-16 px-4 max-w-5xl mx-auto">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 border border-sky-500/30 shadow-2xl relative overflow-hidden">
+        <!-- 微光背景裝飾 -->
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="text-center mb-8 relative z-10">
+          <span class="mono text-xs tracking-widest text-sky-400 uppercase">Interactive Simulator</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">潛水呼吸與氣瓶續航模擬器</h2>
+          <p class="text-slate-400 text-xs sm:text-sm mt-2">
+            拖動下方滑桿，測測看「呼吸節奏」與「肢體動作」如何直接決定你在水下的停留時間
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-7 items-center bg-slate-950/60 border border-slate-800/90 rounded-2xl p-5 sm:p-8 relative z-10">
+          <!-- 左側：控制滑桿區 -->
+          <div class="space-y-7">
+            <div>
+              <div class="flex justify-between items-center text-xs sm:text-sm mb-2.5">
+                <span class="font-medium text-slate-200">呼吸平穩度（放鬆 vs. 焦慮急促）</span>
+                <span id="breathVal" class="text-sky-300 mono font-semibold bg-sky-950/80 border border-sky-800/70 px-2.5 py-0.5 rounded-md">一般呼吸</span>
+              </div>
+              <input type="range" id="breathSlider" min="1" max="3" value="2" step="1"
+                     class="w-full accent-sky-400 bg-slate-800 rounded-lg appearance-none h-2 cursor-pointer"
+                     oninput="updateSimulator()" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1.5 mono">
+                <span>1. 深長緩慢 (省氣)</span>
+                <span>2. 一般呼吸</span>
+                <span>3. 急促喘息 (耗氣)</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center text-xs sm:text-sm mb-2.5">
+                <span class="font-medium text-slate-200">肢體動作多寡（流線靜止 vs. 手忙腳亂）</span>
+                <span id="actionVal" class="text-sky-300 mono font-semibold bg-sky-950/80 border border-sky-800/70 px-2.5 py-0.5 rounded-md">中等水準</span>
+              </div>
+              <input type="range" id="actionSlider" min="1" max="3" value="2" step="1"
+                     class="w-full accent-sky-400 bg-slate-800 rounded-lg appearance-none h-2 cursor-pointer"
+                     oninput="updateSimulator()" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1.5 mono">
+                <span>1. 極少動作 (流線)</span>
+                <span>2. 中等水準</span>
+                <span>3. 頻繁踢動划水</span>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-slate-400 bg-slate-900/70 border border-slate-800 rounded-xl p-3 leading-relaxed">
+              ※ 模擬基準：以一般休閒潛水員於平均深度 12–15m、消耗 100 bar 氣體為參考模型；實際耗氣仍受水溫、流況與個人肺活量影響。
+            </div>
+          </div>
+
+          <!-- 右側：即時試算結果顯示區 -->
+          <div class="bg-gradient-to-br from-sky-950/50 to-slate-900/80 border border-sky-500/25 rounded-2xl p-6 text-center flex flex-col justify-between space-y-4">
+            <div>
+              <span class="mono text-[11px] text-slate-400 uppercase tracking-wider">預估可用潛水時間（100 bar 消耗）</span>
+              <div id="timeResult" class="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-emerald-300 mono mt-2">
+                47 分鐘
+              </div>
+            </div>
+
+            <div class="border-t border-sky-800/50 pt-4">
+              <span class="mono text-[11px] text-slate-400 uppercase tracking-wider">目前續航狀態評估</span>
+              <div id="gradeResult" class="text-base sm:text-lg font-bold text-white mt-1">
+                中等水準・仍有大幅省氣空間
+              </div>
+            </div>
+
+            <p id="tipResult" class="text-xs text-slate-300 leading-relaxed bg-slate-950/50 rounded-xl p-3.5 border border-slate-800/80">
+              光靠微調「吐氣完全度」與減少無效碎踢，通常就能為每支氣瓶多換回 15–20 分鐘的水下從容時間。
+            </p>
+
+            <a href="#register" class="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-sky-300 hover:text-emerald-300 transition pt-1">
+              <span>想知道你的動作哪裡在偷耗氣？預約 2 天實戰拆解</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 3｜為什麼這堂課值得（AI × 千人實戰 × 永久會員） -->
+    <section id="ai-value" class="scroll-mt-20 py-20 px-4 max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="mono text-xs tracking-widest text-emerald-400 uppercase">Core Value</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">為什麼這堂課值得</h2>
+        <p class="text-slate-300 text-sm leading-relaxed">
+            AI 科技 × 千人教學經驗 × 永久會員
+          </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6 lg:p-7 border border-sky-500/30">
+          <div class="inline-block mono text-[11px] text-sky-300 bg-sky-950/80 border border-sky-800 px-2.5 py-1 rounded mb-4">01 / AI ANALYSIS</div>
+          <h3 class="text-lg font-bold text-white mb-3">AI 輔助游動與客製姿態分析</h3>
+          <hr class="my-4 h-px border-0 bg-gradient-to-r from-sky-400/50 via-slate-400/25 to-transparent" />
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">
+            跳脫「憑感覺聽教練說」，課後完整交付：
+          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>水下錄影＋AI 動作拆解報告</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>踢動效率／Trim 水平角度建議</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Before / After 關鍵幀對比卡</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>個人潛水參數卡</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>教練客製化動作優化與 30 天練習檢核表</span></li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 lg:p-7 border border-emerald-500/30">
+          <div class="inline-block mono text-[11px] text-emerald-300 bg-emerald-950/70 border border-emerald-800 px-2.5 py-1 rounded mb-4">02 / 1,000+ STUDENTS</div>
+          <h3 class="text-lg font-bold text-white mb-3">帶過 1,000+ 位學員精準判讀力</h3>
+          <hr class="my-4 h-px border-0 bg-gradient-to-r from-sky-400/50 via-slate-400/25 to-transparent" />
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+            <li class="flex items-start gap-2"><span class="text-emerald-400">→</span><span>不套公式死背，依個人體型與水感拆解動作。</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-400">→</span><span>快速揪出瓶頸：呼吸節奏、配重配置、踢動代償或裝備貼合度。</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-400">→</span><span>直接對症調整，把時間花在最有效的修正上。</span></li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 lg:p-7 border border-cyan-500/30">
+          <div class="inline-block mono text-[11px] text-cyan-300 bg-cyan-950/70 border border-cyan-800 px-2.5 py-1 rounded mb-4">03 / LIFETIME MEMBER</div>
+          <h3 class="text-lg font-bold text-white mb-3">線上互動小工具與品牌永久會員</h3>
+          <hr class="my-4 h-px border-0 bg-gradient-to-r from-sky-400/50 via-slate-400/25 to-transparent" />
+          <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
+            <li class="flex items-start gap-2"><span class="text-sky-400">•</span><span><strong class="text-white">線上講義與小工具：</strong>課後解鎖互動小工具（如耗氣量模擬器、呼吸口訣卡）。</span></li>
+            <li class="flex items-start gap-2"><span class="text-sky-400">•</span><span><strong class="text-white">完課診斷包（三合一）：</strong>關鍵幀對比卡、個人潛水參數卡、30 天陸上／下水練習清單。</span></li>
+            <li class="flex items-start gap-2"><span class="text-sky-400">•</span><span><strong class="text-white">OceanMurmurs 永久會員：</strong>優先報名國內外潛旅等限定活動、裝備購買諮詢與會員專屬優惠。</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 4｜2 天課程架構（小琉球） -->
+    <section id="curriculum" class="scroll-mt-20 py-20 px-4 max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="mono text-xs tracking-widest text-sky-400 uppercase">Curriculum</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">2 天課程架構｜小琉球</h2>
+        <p class="text-slate-400 text-sm mt-2">學科 ＋ 泳池 1 支 ＋ 開放水域 2 支（合計 2 天、4 個訓練單元）</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Day 1 -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7">
+          <div class="flex items-center justify-between border-b border-slate-700/70 pb-4 mb-5">
+            <div>
+              <span class="mono text-xs text-sky-400 font-semibold">DAY 01</span>
+              <h3 class="text-xl font-bold text-white">觀念重構與泳池姿態校準（1 支）</h3>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-sky-950 text-sky-300 border border-sky-800">2 單元</span>
+          </div>
+
+          <div class="space-y-5 text-sm text-slate-300 leading-relaxed">
+            <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
+              <h4 class="font-bold text-white mb-1.5">第 0 支｜學科（約 1.5 小時）</h4>
+              <p>呼吸節奏與呼吸死腔、配重與浮力分工（BCD vs. 肺部微調）、踢動效率與耗氣關聯、生理／心理風險與常見疾病預防（減壓病、肺部擴張傷害、氮醉）。</p>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
+              <h4 class="font-bold text-white mb-1.5">第 1 支｜泳池／平靜水域（約 1.5 小時）</h4>
+              <p>動態配重測試、裝備貼合調整、個人呼吸波幅與基礎踢動修正，並進行水下側錄建立基準值。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7">
+          <div class="flex items-center justify-between border-b border-slate-700/70 pb-4 mb-5">
+            <div>
+              <span class="mono text-xs text-emerald-400 font-semibold">DAY 02</span>
+              <h3 class="text-xl font-bold text-white">開放水域實戰驗收（2 支）</h3>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">2 單元</span>
+          </div>
+
+          <div class="space-y-5 text-sm text-slate-300 leading-relaxed">
+            <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
+              <h4 class="font-bold text-white mb-1.5">第 2 支｜正常游動與極限控氣</h4>
+              <p>操作下潛、正常游動、中性浮力控制，透過呼吸節奏盡可能精簡水下空氣消耗。</p>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
+              <h4 class="font-bold text-white mb-1.5">第 3 支｜進階節奏與抗壓模擬</h4>
+              <p>延續控氣主軸，並<strong class="text-emerald-300">視海況與學員狀況加入快速踢動模擬頂流訓練</strong>，練習高負荷下的呼吸調節與流線維持。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 5｜教練介紹 -->
+    <section id="coach" class="scroll-mt-20 py-20 px-4 max-w-4xl mx-auto">
+      <div class="glass-card rounded-3xl p-7 sm:p-10 border border-sky-500/25">
+        <div class="grid md:grid-cols-[200px_1fr] gap-8 items-center">
+          <div class="mx-auto md:mx-0 text-center">
+            <div class="w-40 h-40 rounded-2xl bg-gradient-to-br from-sky-900 to-slate-900 border border-sky-500/40 flex items-center justify-center overflow-hidden shadow-xl">
+              <img src="img/coach_dahao.jpg" alt="大豪教練" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="hidden w-full h-full flex-col items-center justify-center text-sky-300/80 text-xs p-3">
+                <span class="text-3xl mb-1">🤿</span>
+                <span>大豪教練形象照</span>
+                <span class="text-[10px] text-slate-400">(img/coach_dahao.jpg)</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="mono text-xs tracking-widest text-sky-400 uppercase">Instructor</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1 mb-2">大豪教練</h2>
+            <p class="text-sm text-emerald-300 font-medium mb-5">
+              PADI 教學系統｜6+ 年教學經驗｜累計指導超過 1,000 位學員
+            </p>
+            <blockquote class="serif text-slate-200 text-sm sm:text-base leading-relaxed border-l-2 border-sky-400 pl-4 mb-6">
+              「看過超過一千位學員在水下的第一口氣與第一個踢動，我知道『害怕、慌張、耗氣快』從來不是你不夠努力，而是沒有人幫你拆解成身體聽得懂的節奏。這兩天，我會用最直接的物理邏輯與客製化一對一修正，幫你把水下的從容找回來。」
+            </blockquote>
+
+            <!-- 簽名 PNG 預留區 -->
+            <div class="flex items-center gap-3">
+              <img src="sign/coach_sign_W.png" alt="大豪簽名" class="h-24 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+              <div class="hidden items-center px-4 py-2 rounded-lg border border-dashed border-sky-700/80 text-xs text-slate-400 mono">
+                [簽名檔預留：img/signature_dahao.png]
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 6｜梯次定價、包含項目與逐梯優化說明 -->
+    <section id="pricing" class="scroll-mt-20 py-20 px-4 max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="mono text-xs tracking-widest text-sky-400 uppercase">Pricing & Batch</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">梯次定價、包含項目與逐梯優化說明</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 items-stretch">
+        <!-- 左卡：包含項目與價格 -->
+        <div class="glass-card rounded-3xl p-7 sm:p-8 border-2 border-sky-400/50 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-amber-400 text-slate-950 text-xs font-extrabold px-4 py-1.5 rounded-bl-2xl">
+            首發優惠價
+          </div>
+          <div>
+            <p class="mono text-xs text-sky-300 mb-1">2027 年 1 月 16 日（六）– 1 月 17 日（日）｜小琉球</p>
+            <h3 class="text-2xl font-bold text-white mb-4">第一梯・呼吸與中性浮力工作坊</h3>
+
+            <div class="flex items-baseline gap-3 mb-1">
+              <span class="text-4xl font-black text-sky-300 mono">NT$ 6,000</span>
+              <span class="text-slate-400 text-sm">/ 人</span>
+            </div>
+            <p class="text-sm text-slate-500 line-through mono mb-6">原價 NT$ 8,500</p>
+
+            <h4 class="text-xs font-bold tracking-wider text-slate-300 uppercase mb-3">費用包含項目</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-slate-200">
+              <ul class="space-y-2.5">
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> 氣瓶費</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> 配重</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> 全套裝備租借</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> 教練費</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> 海域險</li>
+              </ul>
+              <ul class="space-y-2.5">
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> AI 動作分析費用</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> 技巧矯正費用</li>
+              </ul>
+            </div>
+            <p class="text-xs text-amber-300/90 mt-4 leading-relaxed">
+              ※ 場地說明：<br />費用不含住宿；需另行配合入住合作潛店住宿（NT$ 1,000–2,500 / 人，含泳池訓練場地使用權），讓 Day 1 泳池校準與側錄能順利進行；同時省去搬運裝備與往返交通，上課與休息都在同一個基地。
+            </p>
+
+            <!-- ↓↓↓ 貼在這裡 ↓↓↓ -->
+            <div class="mt-6 pt-5 border-t border-sky-800/60">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h4 class="text-xs font-bold tracking-wider text-amber-300 uppercase">
+                  報名加碼贈送
+                </h4>
+                <span class="text-[11px] mono text-amber-300/90 bg-amber-950/60 border border-amber-700/50 px-2 py-0.5 rounded-full">
+                  總價值約 NT$ 3,200
+                </span>
+              </div>
+
+              <ul class="space-y-3 text-xs text-slate-300 leading-relaxed">
+                <li class="bg-slate-900/60 border border-slate-800 rounded-xl p-3">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-bold text-white">Before / After 關鍵幀對比卡</span>
+                    <span class="mono text-[11px] text-sky-300 shrink-0">價值 NT$ 1,200</span>
+                  </div>
+                  <p>將泳池／開放水域第 1 支與最後 1 支的水平傾角、膝蓋彎曲度與划手頻率截圖並排，一眼看懂自己的進步，也方便分享留念。</p>
+                </li>
+
+                <li class="bg-slate-900/60 border border-slate-800 rounded-xl p-3">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-bold text-white">個人專屬「潛水參數卡」</span>
+                    <span class="mono text-[11px] text-sky-300 shrink-0">價值 NT$ 800</span>
+                  </div>
+                  <p>記錄實測最佳配重公斤數、鉛塊位置（腰部／配重袋／背板配重）、防寒衣厚度與蛙鞋款式。未來換裝備或出國潛旅直接照表調整，不用重新試錯。</p>
+                </li>
+
+                <li class="bg-slate-900/60 border border-slate-800 rounded-xl p-3">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-bold text-white">30 天陸上／下水練習清單<br />（Micro-Drill Checklist）</span>
+                    <span class="mono text-[11px] text-sky-300 shrink-0">價值 NT$ 1,200</span>
+                  </div>
+                  <p>針對教練診斷出的 1–2 個最大盲點，提供 3 個具體練習動作與下一次 Fun Dive 檢核指標，把 2 天訓練延長為一個月的持續進步。</p>
+                </li>
+              </ul>
+            </div>
+            <!-- ↑↑↑ 貼到這裡 ↑↑↑ -->
+          </div>
+        </div>
+
+        <!-- 右卡：為什麼逐梯調漲（結構化＋梯次階梯填滿高度） -->
+        <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between bg-slate-900/70">
+          <div class="space-y-6">
+            <div>
+              <span class="mono text-xs text-amber-300 bg-amber-950/60 border border-amber-700/50 px-3 py-1 rounded-full">給學員的透明說明</span>
+              <h3 class="text-xl font-bold text-white mt-4 mb-2">為什麼第一梯之後會逐步調漲？</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                我們堅持 <strong class="text-white">4 人滿班</strong>，不稀釋教練盯梢與 AI 分析時間；每一梯都會把實戰回饋轉化成更高的完課含金量。
+              </p>
+            </div>
+
+            <!-- 梯次價格階梯 -->
+            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+              <div class="text-xs font-bold tracking-wider text-slate-400 uppercase">逐梯優化與定價節奏</div>
+
+              <div class="flex items-center justify-between gap-3 rounded-xl bg-sky-950/60 border border-sky-500/40 px-3.5 py-2.5">
+                <div>
+                  <div class="text-xs font-bold text-sky-300">第 1 梯（1/16–17 小琉球）</div>
+                  <div class="text-[11px] text-slate-300">首發同行回饋價・建立基準模型</div>
+                </div>
+                <div class="mono text-sm font-black text-white shrink-0">NT$ 6,000</div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-3.5 py-2.5">
+                <div>
+                  <div class="text-xs font-bold text-amber-300">第 2 梯</div>
+                  <div class="text-[11px] text-slate-400">承接首梯實戰經驗的優化升級階段</div>
+                </div>
+                <div class="mono text-sm font-bold text-amber-300 shrink-0">NT$ 7,500</div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/40 border border-slate-800/70 px-3.5 py-2.5">
+                <div>
+                  <div class="text-xs font-bold text-slate-300">正式標準定價區間</div>
+                  <div class="text-[11px] text-slate-500">視未來新增教材與進階分析模組調整</div>
+                </div>
+                <div class="mono text-sm font-semibold text-slate-400 shrink-0">NT$ 10,000＋</div>
+              </div>
+            </div>
+
+            <!-- 3 點快速掃讀 -->
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold shrink-0">01</span>
+                <span><strong class="text-white">AI 判讀更準：</strong>每梯累積實測樣本，優化姿態與踢動分析精準度。</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold shrink-0">02</span>
+                <span><strong class="text-white">講義與工具升級：</strong>持續擴充線上講義、檢核表與對比卡模板。</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold shrink-0">03</span>
+                <span><strong class="text-white">早鳥的真實意義：</strong>把首發最優惠留給第一批下水潛伴。</span>
+              </li>
+            </ul>
+
+            <!-- 學員視角重點提醒 -->
+            <div class="rounded-2xl bg-amber-950/30 border border-amber-500/30 p-4 text-xs text-amber-200/90 leading-relaxed">
+              💡 <strong class="text-white">對學員的好處：</strong>越早加入能以首發價鎖定完整訓練與永久會員資格；後續梯次則會隨新增教材與進階分析模組擴充，逐步調整至正式標準定價。
+            </div>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-slate-400">每梯上限</span>
+            <span class="text-sky-300 font-bold mono">嚴格限額 4 人｜第 5 位起候補</span>
+          </div>
+        </div>
+    </section>
+
+    <!-- 區塊 7｜過往學員心得 -->
+    <section id="reviews" class="scroll-mt-20 py-20 px-4 max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="mono text-xs tracking-widest text-sky-400 uppercase">Testimonials</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">過往學員心得</h2>
+        <p class="text-slate-400 text-sm mt-2">來自不同階段潛水員的真實紀錄：從配重、呼吸到姿勢微調，找回更省力的節奏。</p>
+      </div>
+    
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 學員 01 -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-sky-900/70 border border-sky-600/40 flex items-center justify-center text-xs mono text-sky-200">01</div>
+              <div>
+                <div class="font-bold text-sm text-white">林小姐</div>
+                <div class="text-[11px] text-sky-300 mono">OW · 12 瓶</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-amber-300/90 mb-2">診斷問題：耗氣快，每次下水不到 35 分鐘就想上岸</p>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              以前總覺得自己肺活量差，教練幫我微調配重跟吐氣節奏後，同一支氣瓶多撐了快 10 分鐘，沒那麼急著看殘壓了。
+            </p>
+          </div>
+        </div>
+    
+        <!-- 學員 02 -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-sky-900/70 border border-sky-600/40 flex items-center justify-center text-xs mono text-sky-200">02</div>
+              <div>
+                <div class="font-bold text-sm text-white">陳先生</div>
+                <div class="text-[11px] text-sky-300 mono">AOW · 35 瓶</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-amber-300/90 mb-2">診斷問題：浮力容易忽上忽下，一直按充排氣閥</p>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              最受用的是先用呼吸做小幅度修正，不再一沉就灌氣。現在定在礁石旁邊看生物，比以前穩很多。
+            </p>
+          </div>
+        </div>
+    
+        <!-- 學員 03 -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-sky-900/70 border border-sky-600/40 flex items-center justify-center text-xs mono text-sky-200">03</div>
+              <div>
+                <div class="font-bold text-sm text-white">許小姐</div>
+                <div class="text-[11px] text-sky-300 mono">OW · 20 瓶</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-amber-300/90 mb-2">診斷問題：踢動容易揚沙，想拍合照卻一直晃</p>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              看側錄回放才發現自己腳一直往下掉。改了修剪姿勢之後，就算停下來等朋友拍照，也不會一直踢到沙。
+            </p>
+          </div>
+        </div>
+    
+        <!-- 學員 04 -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-sky-900/70 border border-sky-600/40 flex items-center justify-center text-xs mono text-sky-200">04</div>
+              <div>
+                <div class="font-bold text-sm text-white">張先生</div>
+                <div class="text-[11px] text-sky-300 mono">AOW · 50 瓶</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-amber-300/90 mb-2">診斷問題：遇到微流容易喘，心率一上來就亂</p>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              課前把呼吸節奏跟死腔觀念講得很白，開放水域遇到水流時知道怎麼放慢，不會像以前那樣越踢越喘。
+            </p>
+          </div>
+        </div>
+    
+        <!-- 學員 05 -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-sky-900/70 border border-sky-600/40 flex items-center justify-center text-xs mono text-sky-200">05</div>
+              <div>
+                <div class="font-bold text-sm text-white">周小姐</div>
+                <div class="text-[11px] text-sky-300 mono">OW · 8 瓶</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-amber-300/90 mb-2">診斷問題：剛拿到證照不久，下水會不自覺憋氣</p>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              4 人小班節奏很剛好，不會有被趕著走的壓力。教練指出我緊張時肩膀會聳起，提醒幾次後放鬆很多。
+            </p>
+          </div>
+        </div>
+    
+        <!-- 學員 06 -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-sky-900/70 border border-sky-600/40 flex items-center justify-center text-xs mono text-sky-200">06</div>
+              <div>
+                <div class="font-bold text-sm text-white">黃先生</div>
+                <div class="text-[11px] text-sky-300 mono">AOW · 60 瓶</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-amber-300/90 mb-2">診斷問題：想卡住耗氣瓶頸，準備開始帶相機下水</p>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              課後的判讀整理很具體，直接點出我哪一段在代償、哪裡該收配重，比單純靠感覺潛水有方向得多。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 8｜LINE Pay 報名與候補機制區 -->
+    <section id="register" class="scroll-mt-20 py-20 px-4 max-w-3xl mx-auto">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 border border-sky-400/35 shadow-2xl">
+        <div class="text-center mb-6">
+          <span class="mono text-xs tracking-widest text-emerald-400 uppercase">Registration & LINE Pay</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">立即報名｜2027/1/16–17 小琉球首梯</h2>
+          <p class="text-slate-400 text-xs sm:text-sm mt-2">以完成 LINE Pay 付款順序鎖定前 4 名正取，第 5 位起自動進入候補序列。</p>
+        </div>
+
+        <!-- 即時名額狀態列 -->
+        <div class="bg-slate-900/80 border border-sky-800/70 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-emerald-400" id="status-dot"></span>
+            <div>
+              <div class="text-xs text-slate-400">本梯即時名額</div>
+              <div class="text-sm font-bold text-white mono">
+                本梯正取：<span id="paid-count" class="text-sky-300">2</span> / 4 名　｜　目前候補：<span id="waitlist-count" class="text-amber-300">0</span> 名
+              </div>
+            </div>
+          </div>
+          <!-- 測試用切換鈕，方便預覽滿額狀態 -->
+          <button type="button" onclick="toggleFullDemo()" class="text-[11px] mono px-2.5 py-1 rounded border border-slate-700 text-slate-300 hover:border-sky-400 hover:text-sky-300 transition">
+            預覽「滿 4 人候補狀態」
+          </button>
+        </div>
+
+        <!-- 報名表單 -->
+        <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4 text-sm">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">姓名／暱稱 *</label>
+              <input type="text" id="f-name" required placeholder="例如：王小明" class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-400" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">聯絡電話 *</label>
+              <input type="tel" id="f-phone" required placeholder="09xx-xxx-xxx" class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-400" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">LINE ID *</label>
+              <input type="text" id="f-line" required placeholder="方便通知付款與課前資訊" class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-400" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">證照等級與氣瓶數 *</label>
+              <input type="text" id="f-cert" required placeholder="例：OW 15 瓶 / AOW 40 瓶" class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-400" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">裝備尺寸與慣用配重</label>
+            <input type="text" id="f-gear" placeholder="例：身高168/體重60，防寒衣M號，慣用配重5kg（可填需現場評估）" class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-400" />
+          </div>
+
+          <label class="flex items-start gap-2.5 text-xs text-slate-300 bg-slate-900/50 border border-slate-800 rounded-xl p-3 cursor-pointer">
+            <input type="checkbox" id="f-consent" required class="mt-0.5 accent-sky-400" />
+            <span>我同意於課程泳池與開放水域期間進行水下側錄，供教練與 AI 輔助動作分析報告使用。</span>
+          </label>
+
+          <button type="submit" id="submit-btn" class="w-full py-3.5 rounded-xl font-bold text-slate-950 bg-[#06c755] hover:bg-[#05b34c] transition shadow-lg shadow-emerald-900/30 text-base">
+            送出報名 → 前往 LINE Pay 付款（NT$ 6,000）
+          </button>
+        </form>
+
+        <!-- 付款 / 候補結果區塊 -->
+        <div id="result-panel" class="hidden mt-6 rounded-2xl p-5 border"></div>
+      </div>
+    </section>
+
+    <!-- 區塊 9｜常見問題（QA） -->
+    <section id="faq" class="scroll-mt-20 py-20 px-4 max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="mono text-xs tracking-widest text-sky-400 uppercase">FAQ</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">常見問題</h2>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <details class="glass-card rounded-xl p-4 cursor-pointer group" open>
+          <summary class="font-bold text-white group-hover:text-sky-300 transition">Q1：剛拿到 OW、氣瓶數不多適合參加嗎？</summary>
+          <p class="mt-2.5 text-slate-300 leading-relaxed">可以。在代償動作與錯誤配重習慣定型之前進行修正，學習效率通常最高。</p>
+        </details>
+        <details class="glass-card rounded-xl p-4 cursor-pointer group">
+          <summary class="font-bold text-white group-hover:text-sky-300 transition">Q2：費用已經包含裝備跟氣瓶了嗎？</summary>
+          <p class="mt-2.5 text-slate-300 leading-relaxed">已包含氣瓶費、配重、全套裝備租借、教練費與海域險（後續如有新增包含項目將同步更新）。</p>
+        </details>
+        <details class="glass-card rounded-xl p-4 cursor-pointer group">
+          <summary class="font-bold text-white group-hover:text-sky-300 transition">Q3：超過 4 個人報名怎麼辦？</summary>
+          <p class="mt-2.5 text-slate-300 leading-relaxed">本梯嚴格限額 4 位正取（以完成 LINE Pay 付款順序為準）。第 5 位起系統會自動排入候補名單，無需先行付款，有釋出或開立新梯次時會依序通知。</p>
+        </details>
+        <details class="glass-card rounded-xl p-4 cursor-pointer group">
+          <summary class="font-bold text-white group-hover:text-sky-300 transition">Q4：AI 輔助分析會給什麼？需要另外加價嗎？</summary>
+          <p class="mt-2.5 text-slate-300 leading-relaxed">不需另外加價，已包含在工作坊內。課後會提供水下錄影＋AI 動作拆解報告、踢動／Trim 角度建議、客製化動作優化與線上講義／小工具。</p>
+        </details>
+        <details class="glass-card rounded-xl p-4 cursor-pointer group">
+          <summary class="font-bold text-white group-hover:text-sky-300 transition">Q5：上完課之後有什麼延伸福利？</summary>
+          <p class="mt-2.5 text-slate-300 leading-relaxed">你會成為 OceanMurmurs 呼藍之間的永久會員，可優先報名國內外潛旅等學員限定活動，並享有裝備購買諮詢與專屬優惠。</p>
+        </details>
+        <details class="glass-card rounded-xl p-4 cursor-pointer group">
+          <summary class="font-bold text-white group-hover:text-sky-300 transition">Q6：為什麼第一梯過後可能會調漲？</summary>
+          <p class="mt-2.5 text-slate-300 leading-relaxed">我們會依據每一梯學員的實測回饋持續優化 AI 分析指標、講義與工具，讓後續梯次具備更高的完課含金量，並逐步調整回原價 NT$ 8,500。</p>
+        </details>
+        <details class="glass-card rounded-xl p-4 cursor-pointer group">
+          <summary class="font-bold text-white group-hover:text-sky-300 transition">Q7：為什麼需要加購配合住宿，不能自己訂外面的民宿嗎？</summary>
+          <p class="mt-2.5 text-slate-300 leading-relaxed">因為本工作坊 Day 1 的重點是「泳池／平靜水域」的配重測試、姿態校準與水下側錄，而小琉球配合潛店的訓練泳池僅開放給住客使用。統一入住合作住宿（NT$ 1,000–2,500 / 人），除了確保課程能使用泳池外，也能省去扛著裝備來回奔波的時間，把體力完整留給兩天的訓練。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- 區塊 10｜頁尾 -->
+  <footer class="relative z-10 border-t border-slate-900 bg-slate-950/90 py-10 px-4 text-center text-xs text-slate-400">
+    <div class="max-w-4xl mx-auto space-y-2">
+      <div class="flex items-center justify-center gap-2 text-white font-semibold tracking-wider mb-1">
+        <img src="logo/OM_logo_W.png" alt="OM" class="w-5 h-5 object-contain" onerror="this.style.display='none'" />
+        <span>OceanMurmurs 呼藍之間</span>
+      </div>
+      <p>小琉球・呼吸與中性浮力工作坊<br />安全潛水提醒：所有開放水域訓練均依當日海況與教練評估為最高安全原則。</p>
+      <div class="pt-4 flex flex-col items-center gap-4">
+        <!-- 上排：站內主要導覽膠囊 -->
+        <div class="flex flex-wrap justify-center gap-2.5 text-xs">
+          <a href="index.html"
+             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900/80 border border-sky-800/70 text-sky-200 hover:border-sky-400 hover:bg-sky-950/60 hover:text-white transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>2027 海洋信封賀卡</span>
+          </a>
+          <a href="#register"
+             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-500/15 border border-sky-400/50 text-sky-300 font-semibold hover:bg-sky-400 hover:text-slate-950 transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 10h14a2 2 0 0 1 2 2v2a3 3 0 0 1-3 3h-2.5a2 2 0 0 1-1.6-.8l-1-1.2a1.1 1.1 0 0 0-1.8 0l-1 1.2a2 2 0 0 1-1.6.8H6a3 3 0 0 1-3-3v-2a2 2 0 0 1 2-2z"></path>
+              <path d="M21 12V6a2 2 0 0 0-2-2"></path>
+            </svg>
+            <span>報名／候補</span>
+          </a>
+        </div>
+
+        <!-- 下排：社群圓角 Icon 按鈕 -->
+        <div class="flex flex-wrap justify-center items-center gap-3 text-xs">
+          <a href="https://www.instagram.com/oceanmurmurs_tw/" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-pink-400/60 hover:text-pink-300 transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <a href="https://www.threads.net/@oceanmurmurs_tw" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-400 hover:text-white transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12c0-4.5-3.2-7-7-7s-7 2.5-7 7 3.2 7 7 7c1.9 0 3.7-.6 5-1.7"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Threads</span>
+          </a>
+
+          <a href="https://line.me/R/ti/p/@898yqsqi" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-emerald-400/60 hover:text-[#06c755] transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+            </svg>
+            <span>LINE 官方帳號</span>
+          </a>
+        </div>
+      </div>
+      <p class="text-slate-600 pt-2">© 2026–2027 OceanMurmurs 呼藍之間. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ====== 串接設定（上線時填入真實網址） ======
+    const CONFIG = {
+      MAX_SEATS: 4,
+      WEBHOOK_URL: '',      // 預留：Google Apps Script / n8n / Cloudflare Workers Webhook
+      LINE_PAY_URL: '',     // 預留：LINE Pay 收款連結或官方帳號 LIFF 付款跳轉網址
+      LINE_QR_IMG: 'img/linepay_qr.png'
+    };
+
+    let state = {
+      paidCount: 2,      // 預設示範值，上線後由 Webhook GET 覆蓋
+      waitlistCount: 0
+    };
+
+    // 背景上升氣泡
+    (function spawnBubbles() {
+      const box = document.getElementById('bubbles');
+      for (let i = 0; i < 14; i++) {
+        const b = document.createElement('div');
+        const size = 6 + Math.random() * 16;
+        b.className = 'bubble';
+        b.style.width = size + 'px';
+        b.style.height = size + 'px';
+        b.style.left = Math.random() * 100 + '%';
+        b.style.animationDuration = (10 + Math.random() * 14) + 's';
+        b.style.animationDelay = (-Math.random() * 16) + 's';
+        box.appendChild(b);
+      }
+    })();
+
+    // 潛水呼吸與氣瓶續航模擬器運算邏輯
+    function updateSimulator() {
+      const breath = parseInt(document.getElementById('breathSlider').value, 10);
+      const action = parseInt(document.getElementById('actionSlider').value, 10);
+
+      const breathTexts = ["深長緩慢 (極省氣)", "一般呼吸", "急促喘息 (高耗氣)"];
+      const actionTexts = ["極少動作 (流線)", "中等水準", "頻繁踢動划水"];
+
+      document.getElementById('breathVal').textContent = breathTexts[breath - 1];
+      document.getElementById('actionVal').textContent = actionTexts[action - 1];
+
+      // 總分 2 (最省氣) ~ 6 (最耗氣)
+      const score = breath + action;
+      const time = 65 - (score - 2) * 9; // 對應 65 分鐘 ~ 29 分鐘
+
+      let grade = "";
+      let tip = "";
+
+      if (score <= 2) {
+        grade = "水下氣霸級・極致從容";
+        tip = "具備高效率踢動與穩定呼吸節奏，能用最少空氣換取最長停留時間，適合進階水攝與頂流環境。";
+      } else if (score <= 3) {
+        grade = "表現優秀・接近理想狀態";
+        tip = "水感與浮力控制已優於多數休閒潛水員，透過 AI 角度微調還能再降低微幅代償動作。";
+      } else if (score <= 4) {
+        grade = "中等水準・仍有大幅省氣空間";
+        tip = "光靠微調「吐氣完全度」與減少無效碎踢，通常就能為每支氣瓶多換回 15–20 分鐘的水下從容時間。";
+      } else if (score <= 5) {
+        grade = "耗氣偏快・容易提早返航";
+        tip = "呼吸節奏偏淺或存在划手／碎踢代償，建議透過泳池動態配重與呼吸死腔練習重新校準。";
+      } else {
+        grade = "迅速耗盡・典型新手高耗氣痛點";
+        tip = "呼吸急促加上過多無效動作會讓耗氣倍增，這正是我們在 Day 1 泳池一對一幫你歸零重整的核心項目。";
+      }
+
+      document.getElementById('timeResult').textContent = time + " 分鐘";
+      document.getElementById('gradeResult').textContent = grade;
+      document.getElementById('tipResult').textContent = tip;
+    }
+
+    function refreshQuotaUI() {
+      const paidEl = document.getElementById('paid-count');
+      const waitEl = document.getElementById('waitlist-count');
+      const heroEl = document.getElementById('hero-quota-text');
+      const dot = document.getElementById('status-dot');
+      const btn = document.getElementById('submit-btn');
+
+      paidEl.textContent = state.paidCount;
+      waitEl.textContent = state.waitlistCount;
+
+      const isFull = state.paidCount >= CONFIG.MAX_SEATS;
+      if (isFull) {
+        heroEl.textContent = '已滿額・候補登記中';
+        dot.className = 'w-3 h-3 rounded-full bg-amber-400';
+        btn.className = 'w-full py-3.5 rounded-xl font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 transition shadow-lg text-base';
+        btn.textContent = '本梯正取已滿 → 送出候補登記（免先付款）';
+      } else {
+        heroEl.textContent = `正取 ${state.paidCount} / ${CONFIG.MAX_SEATS}`;
+        dot.className = 'w-3 h-3 rounded-full bg-emerald-400';
+        btn.className = 'w-full py-3.5 rounded-xl font-bold text-slate-950 bg-[#06c755] hover:bg-[#05b34c] transition shadow-lg shadow-emerald-900/30 text-base';
+        btn.textContent = '送出報名 → 前往 LINE Pay 付款（NT$ 6,000）';
+      }
+    }
+
+    // 預覽切換滿額狀態
+    function toggleFullDemo() {
+      if (state.paidCount >= CONFIG.MAX_SEATS) {
+        state.paidCount = 2;
+      } else {
+        state.paidCount = CONFIG.MAX_SEATS;
+      }
+      refreshQuotaUI();
+    }
+
+    async function handleBookingSubmit(e) {
+      e.preventDefault();
+      const payload = {
+        batch: '2027-01-16_17_xiaoliuqiu',
+        name: document.getElementById('f-name').value.trim(),
+        phone: document.getElementById('f-phone').value.trim(),
+        lineId: document.getElementById('f-line').value.trim(),
+        cert: document.getElementById('f-cert').value.trim(),
+        gear: document.getElementById('f-gear').value.trim(),
+        aiConsent: document.getElementById('f-consent').checked,
+        createdAt: new Date().toISOString()
+      };
+
+      // 若已設定後端 Webhook，實際送出請求
+      if (CONFIG.WEBHOOK_URL) {
+        try {
+          await fetch(CONFIG.WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          console.warn('Webhook 呼叫失敗，改顯示前端引導：', err);
+        }
+      }
+
+      const panel = document.getElementById('result-panel');
+      panel.classList.remove('hidden');
+
+      const isFull = state.paidCount >= CONFIG.MAX_SEATS;
+      if (!isFull) {
+        panel.className = 'mt-6 rounded-2xl p-5 border border-emerald-500/40 bg-emerald-950/30 text-sm text-slate-200';
+        const payLinkHtml = CONFIG.LINE_PAY_URL
+          ? `<a href="${CONFIG.LINE_PAY_URL}" target="_blank" rel="noopener" class="inline-block mt-3 bg-[#06c755] hover:bg-[#05b34c] text-slate-950 font-bold px-6 py-2.5 rounded-xl transition">開啟 LINE Pay 付款 NT$ 6,000</a>`
+          : `<div class="mt-3 text-xs text-amber-300 mono">[待填入真實 CONFIG.LINE_PAY_URL]</div>`;
+        panel.innerHTML = `
+          <h3 class="text-lg font-bold text-emerald-300 mb-2">✓ 已為 ${payload.name} 保留報名資料！</h3>
+          <p class="leading-relaxed">請於 <strong class="text-white">LINE Pay</strong> 完成 NT$ 6,000 付款；Webhook 確認入帳後，將正式鎖定前 4 名正取席次並寄出課前通知。</p>
+          <div class="mt-4 flex flex-col sm:flex-row items-center gap-4">
+            <img src="${CONFIG.LINE_QR_IMG}" alt="LINE Pay QR Code" class="w-28 h-28 rounded-xl bg-white p-1.5 object-contain" onerror="this.style.display='none'" />
+            <div>
+              ${payLinkHtml}
+              <p class="text-xs text-slate-400 mt-2">LINE ID：${payload.lineId}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        state.waitlistCount += 1;
+        refreshQuotaUI();
+        panel.className = 'mt-6 rounded-2xl p-5 border border-amber-500/40 bg-amber-950/30 text-sm text-slate-200';
+        panel.innerHTML = `
+          <h3 class="text-lg font-bold text-amber-300 mb-2">已為 ${payload.name} 完成候補登記（候補序號 #${state.waitlistCount}）</h3>
+          <p class="leading-relaxed">本梯 4 名正取已額滿，目前<strong class="text-white">無需先行付款</strong>。若有正取名額釋出或開放第二梯次，我們將依序透過 LINE 官方帳號（${payload.lineId}）通知遞補。</p>
+        `;
+      }
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    refreshQuotaUI();
+  </script>
+</body>
+</html>
