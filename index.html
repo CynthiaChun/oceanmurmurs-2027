@@ -1356,7 +1356,7 @@
         showModal('產生圖片失敗', '請稍後再試一次，或直接截圖分享。');
         return;
       }
-      const fileName = `oceanmurmurs-2027-${card.id}.webp`;
+      const fileName = `oceanmurmurs-2027-${card.id}.png`;
       const file = new File([blob], fileName, { type: 'image/png' });
 
       if (navigator.canShare?.({ files: [file] })) {
@@ -1514,26 +1514,20 @@
             ]);
             if (res) {
               showModal('已透過 LINE 送出', '訊息與信封卡片已傳送，好友點選卡片即可拆封。');
-              return;
             }
-            return; // 使用者按取消，直接結束，不要掉回 fallback
+            return;
           } catch (err) {
             showModal('Flex 分享失敗', `錯誤原因：${err?.message || err}`);
             return;
           }
-        } else {
-          showModal(
-            '目前不在 LIFF 分享環境',
-            `liffReady: ${liffStatus.ready}\ninClient: ${liffStatus.inClient}\napiAvailable: ${window.liff?.isApiAvailable?.('shareTargetPicker')}`
-          );
-          return;
         }
 
         // 2. 非 LIFF 環境：先嘗試用系統分享直接帶「圖片 + 訊息」（不附網址）
         const card = CARDS[state.cardIdx] || CARDS[0];
         const blob = await renderEnvelopeBlob();
         if (blob) {
-          const file = new File([blob], `oceanmurmurs-2027-${card.id}.webp`, { type: 'image/png' });
+          const fileName = `oceanmurmurs-2027-${card.id}.png`;
+          const file = new File([blob], fileName, { type: 'image/png' });
           if (navigator.canShare?.({ files: [file] })) {
             try {
               await navigator.share({ files: [file], text: greeting });
@@ -1550,7 +1544,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `oceanmurmurs-2027-${card.id}.webp`;
+          a.download = `oceanmurmurs-2027-${card.id}.png`;
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 1500);
         }
