@@ -1390,31 +1390,33 @@
       }, 420);
     }
 
-    // ====== 分享參數與雙軌分享 ======
+    // ====== 分享參數與雙軌分享（圖二同款：上方祝福文字 + 下方半圓缺口信封預覽卡） ======
     function buildShareUrl() {
-      const base = `${location.origin}${location.pathname}`;
       const card = CARDS[state.cardIdx] || CARDS[0];
       const params = new URLSearchParams({
         view: 'received',
         card: String(card.id),
-        msg: (state.blessingText || '').slice(0, 120),
         stamps: state.stamps.map(s => s.id).join(','),
-        to: state.recipient || '',
-        from: state.sender || 'OceanMurmurs 潛伴',
+        to: (state.recipient || '').slice(0, 20),
+        from: (state.sender || 'OceanMurmurs 潛伴').slice(0, 20),
       });
+      // 自訂祝福語才帶參數，減少網址長度
+      if (state.blessingText && state.blessingText !== card.blessing) {
+        params.set('msg', state.blessingText.slice(0, 40));
+      }
+      const base = LIFF_ID
+        ? `https://liff.line.me/${LIFF_ID}`
+        : `${location.origin}${location.pathname}`;
       return `${base}?${params.toString()}`;
     }
 
-    function buildLineShareText(shareUrl) {
-      const lines = [];
-      if (state.recipient) lines.push(`To ${state.recipient}`);
-      lines.push(`來自 ${state.sender} 的 2027 海洋信封賀卡：`);
-      lines.push(`「${state.blessingText.replace(/\n/g, ' / ')}」`);
-      if (state.stamps.length) {
-        lines.push(`印章：${state.stamps.map(s => s.name).join('、')}`);
-      }
-      lines.push(shareUrl);
-      return lines.join('\n');
+    function buildGreetingText() {
+      const toLine = state.recipient ? `To ${state.recipient}，\n` : '';
+      return (
+        `${toLine}來自 ${state.sender} 的佳節祝福。\n\n` +
+        `${state.blessingText}\n\n` +
+        `開啟信封，收下這份祝福，並製作專屬賀卡，傳遞你的回覆。`
+      );
     }
 
     async function copyShareLink() {
@@ -1427,77 +1429,93 @@
       }
     }
 
-    function buildFlexMessage(shareUrl) {
+    function buildEnvelopeFlex(shareUrl) {
       const card = CARDS[state.cardIdx] || CARDS[0];
       const baseDir = new URL('.', location.href).href;
       const heroUrl = new URL(card.src, baseDir).href;
-      const logoUrl = new URL('logo/OM_logo_B.png', baseDir).href;
-      const stampNames = state.stamps.map(s => s.name).join('・') || '海洋印章';
 
       return {
         type: 'flex',
-        altText: `${state.sender} 寄來一封 2027 海洋信封賀卡`,
+        altText: `來自 ${state.sender} 的 2027 海洋信封賀卡`,
         contents: {
           type: 'bubble',
-          hero: {
-            type: 'image',
-            url: heroUrl,
-            size: 'full',
-            aspectRatio: '4:3',
-            aspectMode: 'cover',
+          size: 'kilo',
+          action: {
+            type: 'uri',
+            label: '開啟海洋信封',
+            uri: shareUrl,
           },
           body: {
             type: 'box',
             layout: 'vertical',
-            spacing: 'sm',
+            paddingAll: '0px',
+            backgroundColor: '#ffffff',
             contents: [
+              // 上半部：選中的海洋照片（露出卡片頂端）
+              {
+                type: 'image',
+                url: heroUrl,
+                size: 'full',
+                aspectRatio: '16:10',
+                aspectMode: 'cover',
+              },
+              // 中間：白色半圓缺口＋信封上緣（負 margin 往上疊到照片上）
               {
                 type: 'box',
-                layout: 'horizontal',
+                layout: 'vertical',
+                backgroundColor: '#ffffff',
+                margin: '-26px',
+                paddingTop: '24px',
+                paddingBottom: '44px',
+                paddingStart: '24px',
+                paddingEnd: '24px',
+                alignItems: 'center',
                 contents: [
-                  { type: 'image', url: logoUrl, size: 'xxs', aspectMode: 'fit', flex: 0 },
+                  // 模擬信封頂部半圓弧缺口
+                  {
+                    type: 'box',
+                    layout: 'vertical',
+                    width: '64px',
+                    height: '64px',
+                    cornerRadius: '32px',
+                    backgroundColor: '#0b2c40',
+                    margin: '-56px',
+                    contents: [],
+                  },
                   {
                     type: 'text',
                     text: 'OCEANMURMURS',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#0b2c40',
+                    align: 'center',
+                    margin: 'xxl',
+                  },
+                  {
+                    type: 'text',
+                    text: '呼藍之間 · 2027',
+                    size: 'xxs',
+                    color: '#607380',
+                    align: 'center',
+                    margin: 'xs',
+                  },
+                  ...(state.recipient ? [{
+                    type: 'text',
+                    text: `To ${state.recipient}`,
                     size: 'xs',
                     color: '#1b5c78',
-                    weight: 'bold',
-                    margin: 'sm',
+                    align: 'center',
+                    margin: 'md',
+                  }] : []),
+                  {
+                    type: 'text',
+                    text: '點擊開啟信封',
+                    size: 'xxs',
+                    color: '#1b5c78',
+                    align: 'center',
+                    margin: 'xl',
                   },
                 ],
-              },
-              ...(state.recipient ? [{
-                type: 'text',
-                text: `To ${state.recipient}`,
-                size: 'sm',
-                color: '#1b5c78',
-                weight: 'bold',
-              }] : []),
-              {
-                type: 'text',
-                text: state.blessingText,
-                size: 'md',
-                color: '#0b2c40',
-                wrap: true,
-              },
-              {
-                type: 'text',
-                text: `印章：${stampNames} | From ${state.sender}`,
-                size: 'xs',
-                color: '#607380',
-                wrap: true,
-              },
-            ],
-          },
-          footer: {
-            type: 'box',
-            layout: 'vertical',
-            contents: [
-              {
-                type: 'button',
-                style: 'primary',
-                color: '#0b2c40',
-                action: { type: 'uri', label: '拆開海洋信封', uri: shareUrl },
               },
             ],
           },
@@ -1507,36 +1525,35 @@
 
     async function shareToLine() {
       const shareUrl = buildShareUrl();
-      const text = buildLineShareText(shareUrl);
+      const greeting = buildGreetingText();
 
       syncEnvelopes();
       go('s-sent');
 
-      // 1. LINE 內建 LIFF 且支援 shareTargetPicker：優先走原生卡片分享
-      if (liffStatus.ready && liffStatus.inClient && window.liff?.isApiAvailable?.('shareTargetPicker')) {
+      // 1. LINE 內建 LIFF 且支援 shareTargetPicker：一次送出「祝福文字 + 信封預覽卡」
+      if (liffStatus.ready && window.liff?.isApiAvailable?.('shareTargetPicker')) {
         try {
-          const flex = buildFlexMessage(shareUrl);
-          const res = await window.liff.shareTargetPicker([flex]);
+          const flex = buildEnvelopeFlex(shareUrl);
+          const res = await window.liff.shareTargetPicker([
+            { type: 'text', text: greeting },
+            flex,
+          ]);
           if (res) {
             showModal('已透過 LINE 送出', '你的海洋信封已傳送給好友。');
             return;
           }
         } catch (err) {
-          console.warn('shareTargetPicker fallback:', err);
+          console.warn('shareTargetPicker 失敗，改走備援:', err);
         }
       }
 
-      // 2. 一般瀏覽器 / IG / Threads 導流：走 line.me 分享
-      const lineSchemeUrl = `https://line.me/R/msg/text/?${encodeURIComponent(text)}`;
+      // 2. 備援（非 LIFF 環境或未開啟 Share Target Picker）
+      const fallbackText = `${greeting}\n\n${shareUrl}`;
+      const lineSchemeUrl = `https://line.me/R/msg/text/?${encodeURIComponent(fallbackText)}`;
       const opened = window.open(lineSchemeUrl, '_blank', 'noopener,noreferrer');
-      if (!opened) {
-        if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(text).catch(() => {});
-        }
-        showModal(
-          '已準備好分享內容',
-          '若未自動開啟 LINE，已複製祝福與連結，可直接貼到聊天室：\n\n' + text
-        );
+      if (!opened && navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(fallbackText).catch(() => {});
+        showModal('已複製分享內容', '請貼上到 LINE 聊天室：\n\n' + greeting);
       }
     }
 
