@@ -326,50 +326,50 @@
       </div>
     </section>
 
-    <!-- 區塊 2.5｜互動式氣瓶續航模擬器 -->
-    <section id="simulator" class="scroll-mt-20 py-16 px-4 max-w-5xl mx-auto">
-      <div class="glass-card rounded-3xl p-6 sm:p-10 border border-sky-500/30 shadow-2xl relative overflow-hidden">
+    <!-- 區塊 2.5｜互動式氣瓶續航模擬器（已優化手機版排版） -->
+    <section id="simulator" class="scroll-mt-20 py-14 sm:py-16 px-4 max-w-5xl mx-auto">
+      <div class="glass-card rounded-3xl p-5 sm:p-10 border border-sky-500/30 shadow-2xl relative overflow-hidden">
         <!-- 微光背景裝飾 -->
         <div class="absolute -top-24 -right-24 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="text-center mb-8 relative z-10">
-          <span class="mono text-xs tracking-widest text-sky-400 uppercase">Interactive Simulator</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">潛水呼吸與氣瓶續航模擬器</h2>
-          <p class="text-slate-400 text-xs sm:text-sm mt-2">
-            拖動下方滑桿，測測看「呼吸節奏」與「肢體動作」如何直接決定你在水下的停留時間
+        <div class="text-center mb-6 sm:mb-8 relative z-10">
+          <span class="mono text-[11px] sm:text-xs tracking-widest text-sky-400 uppercase">Interactive Simulator</span>
+          <h2 class="text-xl sm:text-3xl font-bold text-white mt-2 leading-snug">潛水呼吸與氣瓶續航模擬器</h2>
+          <p class="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
+            拖動下方滑桿，測測看「呼吸節奏」與「肢體動作」<br class="sm:hidden" />如何直接決定你在水下的停留時間
           </p>
         </div>
 
-        <div class="grid lg:grid-cols-2 gap-7 items-center bg-slate-950/60 border border-slate-800/90 rounded-2xl p-5 sm:p-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-6 sm:gap-7 items-center bg-slate-950/60 border border-slate-800/90 rounded-2xl p-4 sm:p-8 relative z-10">
           <!-- 左側：控制滑桿區 -->
-          <div class="space-y-7">
+          <div class="space-y-6 sm:space-y-7">
             <div>
-              <div class="flex justify-between items-center text-xs sm:text-sm mb-2.5">
-                <span class="font-medium text-slate-200">呼吸平穩度（放鬆 vs. 焦慮急促）</span>
-                <span id="breathVal" class="text-sky-300 mono font-semibold bg-sky-950/80 border border-sky-800/70 px-2.5 py-0.5 rounded-md">一般呼吸</span>
+              <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5 mb-3">
+                <span class="text-sm font-medium text-slate-200">呼吸平穩度<span class="hidden sm:inline">（放鬆 vs. 焦慮急促）</span></span>
+                <span id="breathVal" class="self-start sm:self-auto text-xs text-sky-300 mono font-semibold bg-sky-950/80 border border-sky-800/70 px-2.5 py-1 rounded-md">一般呼吸</span>
               </div>
               <input type="range" id="breathSlider" min="1" max="3" value="2" step="1"
-                     class="w-full accent-sky-400 bg-slate-800 rounded-lg appearance-none h-2 cursor-pointer"
+                     class="w-full accent-sky-400 bg-slate-800 rounded-lg appearance-none h-2.5 cursor-pointer"
                      oninput="updateSimulator()" />
-              <div class="flex justify-between text-[11px] text-slate-400 mt-1.5 mono">
-                <span>1. 深長緩慢 (省氣)</span>
-                <span>2. 一般呼吸</span>
-                <span>3. 急促喘息 (耗氣)</span>
+              <div class="grid grid-cols-3 gap-1 text-[11px] text-slate-400 mt-2 mono leading-tight">
+                <span class="text-left">1. 深長緩慢<br class="sm:hidden" /><span class="hidden sm:inline"> </span>(省氣)</span>
+                <span class="text-center">2. 一般呼吸</span>
+                <span class="text-right">3. 急促喘息<br class="sm:hidden" /><span class="hidden sm:inline"> </span>(耗氣)</span>
               </div>
             </div>
 
             <div>
-              <div class="flex justify-between items-center text-xs sm:text-sm mb-2.5">
-                <span class="font-medium text-slate-200">肢體動作多寡（流線靜止 vs. 手忙腳亂）</span>
-                <span id="actionVal" class="text-sky-300 mono font-semibold bg-sky-950/80 border border-sky-800/70 px-2.5 py-0.5 rounded-md">中等水準</span>
+              <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5 mb-3">
+                <span class="text-sm font-medium text-slate-200">肢體動作多寡<span class="hidden sm:inline">（流線靜止 vs. 手忙腳亂）</span></span>
+                <span id="actionVal" class="self-start sm:self-auto text-xs text-sky-300 mono font-semibold bg-sky-950/80 border border-sky-800/70 px-2.5 py-1 rounded-md">中等水準</span>
               </div>
               <input type="range" id="actionSlider" min="1" max="3" value="2" step="1"
-                     class="w-full accent-sky-400 bg-slate-800 rounded-lg appearance-none h-2 cursor-pointer"
+                     class="w-full accent-sky-400 bg-slate-800 rounded-lg appearance-none h-2.5 cursor-pointer"
                      oninput="updateSimulator()" />
-              <div class="flex justify-between text-[11px] text-slate-400 mt-1.5 mono">
-                <span>1. 極少動作 (流線)</span>
-                <span>2. 中等水準</span>
-                <span>3. 頻繁踢動划水</span>
+              <div class="grid grid-cols-3 gap-1 text-[11px] text-slate-400 mt-2 mono leading-tight">
+                <span class="text-left">1. 極少動作<br class="sm:hidden" /><span class="hidden sm:inline"> </span>(流線)</span>
+                <span class="text-center">2. 中等水準</span>
+                <span class="text-right">3. 頻繁踢動<br class="sm:hidden" /><span class="hidden sm:inline"> </span>划水</span>
               </div>
             </div>
 
@@ -379,7 +379,7 @@
           </div>
 
           <!-- 右側：即時試算結果顯示區 -->
-          <div class="bg-gradient-to-br from-sky-950/50 to-slate-900/80 border border-sky-500/25 rounded-2xl p-6 text-center flex flex-col justify-between space-y-4">
+          <div class="bg-gradient-to-br from-sky-950/50 to-slate-900/80 border border-sky-500/25 rounded-2xl p-5 sm:p-6 text-center flex flex-col justify-between space-y-4">
             <div>
               <span class="mono text-[11px] text-slate-400 uppercase tracking-wider">預估可用潛水時間（100 bar 消耗）</span>
               <div id="timeResult" class="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-emerald-300 mono mt-2">
@@ -389,7 +389,7 @@
 
             <div class="border-t border-sky-800/50 pt-4">
               <span class="mono text-[11px] text-slate-400 uppercase tracking-wider">目前續航狀態評估</span>
-              <div id="gradeResult" class="text-base sm:text-lg font-bold text-white mt-1">
+              <div id="gradeResult" class="text-base sm:text-lg font-bold text-white mt-1 leading-snug">
                 中等水準・仍有大幅省氣空間
               </div>
             </div>
@@ -398,9 +398,8 @@
               光靠微調「吐氣完全度」與減少無效碎踢，通常就能為每支氣瓶多換回 15–20 分鐘的水下從容時間。
             </p>
 
-            <a href="#register" class="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-sky-300 hover:text-emerald-300 transition pt-1">
-              <span>想知道你的動作哪裡在偷耗氣？預約 2 天實戰拆解</span>
-              <span>→</span>
+            <a href="#register" class="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-sky-300 hover:text-emerald-300 transition pt-1 leading-relaxed">
+              <span>想知道你的動作哪裡在偷耗氣？預約 2 天實戰拆解 →</span>
             </a>
           </div>
         </div>
@@ -676,7 +675,7 @@
             <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
               <li class="flex items-start gap-2.5">
                 <span class="text-emerald-400 font-bold shrink-0">01</span>
-                <span><strong class="text-white">AI 判讀更準：</strong>累積實測樣本，優化姿態/踢動分析精準度。</span>
+                <span><strong class="text-white">AI 判讀更準：</strong>每梯累積實測樣本，優化姿態與踢動分析精準度。</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="text-emerald-400 font-bold shrink-0">02</span>
@@ -748,7 +747,7 @@
         <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-3 mb-3">
-              <div class="w-10 h-10 rounded-full bg-sky-900/70 border border-sky-600/40 flex items-center justify-center text-xs mono text-sky-200">OW</div>
+              <div class="w-10 h-10 rounded-full bg-sky-900/70 border border-sky-600/40 flex items-center justify-center text-xs mono text-sky-200">03</div>
               <div>
                 <div class="font-bold text-sm text-white">許小姐</div>
                 <div class="text-[11px] text-sky-300 mono">OW · 20 瓶</div>
