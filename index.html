@@ -11,7 +11,7 @@
   <meta property="og:title" content="寄出一封來自海裡的信封｜OceanMurmurs 2027" />
   <meta property="og:description" content="挑一張藍色畫面、蓋上 3 枚潛水日誌印章，寫下想對潛伴說的話，透過 LINE 寄出專屬你的 2027 海洋祝福。" />
   <meta property="og:url" content="https://cynthiachun.github.io/oceanmurmurs-2027/index.html" />
-  <meta property="og:image" content="https://cynthiachun.github.io/oceanmurmurs-2027/img/1.jpeg" />
+  <meta property="og:image" content="https://cynthiachun.github.io/oceanmurmurs-2027/img/1.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
@@ -20,10 +20,11 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="寄出一封來自海裡的信封｜OceanMurmurs 2027" />
   <meta name="twitter:description" content="挑一張藍色畫面、蓋上 3 枚潛水日誌印章，寫下想對潛伴說的話，透過 LINE 寄出專屬你的 2027 海洋祝福。" />
-  <meta name="twitter:image" content="https://cynthiachun.github.io/oceanmurmurs-2027/img/1.jpeg" />
+  <meta name="twitter:image" content="https://cynthiachun.github.io/oceanmurmurs-2027/img/1.jpg" />
 
-  <!-- LIFF SDK（非 LINE 環境也會安全 fallback） -->
-  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <!-- 預先建立連線，降低 LIFF 初始化延遲 -->
+  <link rel="preconnect" href="https://static.line-scdn.net" crossorigin />
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" defer></script>
 
   <style>
     :root {
@@ -40,7 +41,10 @@
       --radius-md: 14px;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       margin: 0;
@@ -55,7 +59,6 @@
     .app {
       width: 100%;
       max-width: 430px;
-      height: 100vh;
       height: 100dvh;
       background: linear-gradient(180deg, #f4f9fb 0%, #e7f1f6 100%);
       display: flex;
@@ -75,14 +78,17 @@
       overflow: hidden;
       z-index: 0;
     }
+
     .bubble {
       position: absolute;
       bottom: -40px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.45);
       border: 1px solid rgba(27, 92, 120, 0.1);
+      will-change: transform, opacity;
       animation: rise linear infinite;
     }
+
     @keyframes rise {
       0% { transform: translateY(0) scale(1); opacity: 0; }
       20% { opacity: 0.7; }
@@ -96,6 +102,7 @@
       z-index: 10;
       flex-shrink: 0;
     }
+
     .brand-pill {
       display: inline-flex;
       align-items: center;
@@ -109,6 +116,7 @@
       font-weight: 600;
       color: var(--deep);
     }
+
     .brand-pill img {
       width: 18px;
       height: 18px;
@@ -124,52 +132,23 @@
       position: relative;
       z-index: 5;
       overflow-y: auto;
-      animation: fadeIn 0.3s ease;
+      animation: fadeIn 0.25s ease;
       scrollbar-width: none;
     }
+
     .screen::-webkit-scrollbar { display: none; }
     .screen.active { display: flex; }
+    #s-blessing.active { overflow: hidden; }
 
-    #s-blessing.active {
-      overflow: hidden;
-    }
-
-    #s-decorate .step-title {
-      margin-bottom: 10px;
-      font-size: 16px;
-    }
-    #s-decorate .postcard {
-      flex-shrink: 0;
-      margin-bottom: 10px;
-    }
-    #s-decorate .photo-box {
-      aspect-ratio: 16 / 7;
-      max-height: 142px;
-    }
-    #s-decorate .postcard-body {
-      padding: 10px 14px 12px;
-    }
-    #s-decorate .stamp-slots {
-      gap: 10px;
-      margin: 0 0 8px;
-    }
-    #s-decorate .stamp-slot {
-      width: 48px;
-      height: 48px;
-      padding: 6px;
-    }
-    #s-decorate .card-msg {
-      font-size: 12.5px;
-      line-height: 1.5;
-      margin-bottom: 4px;
-    }
-    #s-decorate .card-sign {
-      font-size: 11.5px;
-    }
-    #s-decorate .name-grid {
-      flex-shrink: 0;
-      margin-bottom: 8px;
-    }
+    #s-decorate .step-title { margin-bottom: 10px; font-size: 16px; }
+    #s-decorate .postcard { flex-shrink: 0; margin-bottom: 10px; }
+    #s-decorate .photo-box { aspect-ratio: 16 / 7; max-height: 142px; }
+    #s-decorate .postcard-body { padding: 10px 14px 12px; }
+    #s-decorate .stamp-slots { gap: 10px; margin: 0 0 8px; }
+    #s-decorate .stamp-slot { width: 48px; height: 48px; padding: 6px; }
+    #s-decorate .card-msg { font-size: 12.5px; line-height: 1.5; margin-bottom: 4px; }
+    #s-decorate .card-sign { font-size: 11.5px; }
+    #s-decorate .name-grid { flex-shrink: 0; margin-bottom: 8px; }
 
     .decorate-scroll {
       flex: 1;
@@ -178,19 +157,13 @@
       padding-bottom: 8px;
       scrollbar-width: none;
     }
+
     .decorate-scroll::-webkit-scrollbar { display: none; }
-    #s-decorate .stamp-tray {
-      flex: none;
-      overflow: visible;
-      min-height: 0;
-      margin-bottom: 0;
-    }
-    #s-decorate .btn-group {
-      flex-shrink: 0;
-      margin-top: 0;
-    }
+    #s-decorate .stamp-tray { flex: none; overflow: visible; min-height: 0; margin-bottom: 0; }
+    #s-decorate .btn-group { flex-shrink: 0; margin-top: 0; }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -203,6 +176,7 @@
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
       flex-shrink: 0;
     }
+
     .step-title {
       text-align: center;
       font-size: 17px;
@@ -223,6 +197,7 @@
       margin-bottom: 16px;
       flex-shrink: 0;
     }
+
     .photo-box {
       width: 100%;
       aspect-ratio: 4 / 3;
@@ -230,12 +205,14 @@
       background: var(--deep);
       overflow: hidden;
     }
+
     .photo-box img.main-photo {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+
     .watermark-corner {
       position: absolute;
       right: 12px;
@@ -252,15 +229,10 @@
       backdrop-filter: blur(4px);
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    .watermark-corner img {
-      width: 14px;
-      height: 14px;
-      object-fit: contain;
-    }
-    .postcard-body {
-      padding: 18px 18px 20px;
-      text-align: center;
-    }
+
+    .watermark-corner img { width: 14px; height: 14px; object-fit: contain; }
+    .postcard-body { padding: 18px 18px 20px; text-align: center; }
+
     .photo-slogan {
       font-size: 14px;
       color: var(--deep);
@@ -269,6 +241,7 @@
       margin: 0;
       font-weight: 500;
     }
+
     .photo-meta {
       font-size: 11px;
       color: var(--muted);
@@ -284,6 +257,7 @@
       font-weight: 500;
       min-height: 18px;
     }
+
     .card-to:empty { display: none; }
 
     .envelope-stage {
@@ -294,6 +268,7 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+
     .env-card-insert {
       position: absolute;
       left: 14px;
@@ -307,12 +282,9 @@
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 1;
     }
-    .env-card-insert > img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+
+    .env-card-insert > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     .env-card-mini-body {
       position: absolute;
       inset: auto 0 0 0;
@@ -327,21 +299,10 @@
       align-items: center;
       gap: 4px;
     }
-    .env-mini-stamps {
-      display: flex;
-      gap: 6px;
-      justify-content: center;
-      align-items: center;
-    }
-    .env-mini-stamps img {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-      display: block;
-    }
-    .envelope-stage.pulled .env-card-insert {
-      transform: translateY(-42px);
-    }
+
+    .env-mini-stamps { display: flex; gap: 6px; justify-content: center; align-items: center; }
+    .env-mini-stamps img { width: 22px; height: 22px; object-fit: contain; display: block; }
+    .envelope-stage.pulled .env-card-insert { transform: translateY(-42px); }
 
     .env-pouch {
       position: absolute;
@@ -363,64 +324,19 @@
       -webkit-mask-image: radial-gradient(circle 41px at 50% 0, transparent 40px, #000 41px);
       mask-image: radial-gradient(circle 41px at 50% 0, transparent 40px, #000 41px);
     }
+
     .env-notch { display: none; }
-    .env-seal {
-      width: 62px;
-      height: 62px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      padding: 0;
-    }
-    .env-seal img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    .env-title {
-      font-size: 13px;
-      letter-spacing: 0.18em;
-      font-weight: 600;
-      color: var(--deep);
-    }
-    .env-to {
-      font-size: 12px;
-      color: var(--ocean);
-      margin-top: 6px;
-      font-weight: 500;
-    }
-    .env-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .env-tap-hint {
-      position: absolute;
-      bottom: 12px;
-      font-size: 10.5px;
-      color: var(--ocean);
-      letter-spacing: 0.08em;
-    }
+    .env-seal { width: 62px; height: 62px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .env-seal img { width: 100%; height: 100%; object-fit: contain; }
+    .env-title { font-size: 13px; letter-spacing: 0.18em; font-weight: 600; color: var(--deep); }
+    .env-to { font-size: 12px; color: var(--ocean); margin-top: 6px; font-weight: 500; }
+    .env-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .env-tap-hint { position: absolute; bottom: 12px; font-size: 10.5px; color: var(--ocean); letter-spacing: 0.08em; }
 
-    .intro-copy {
-      text-align: center;
-      font-size: 13.5px;
-      line-height: 1.85;
-      color: #2f4350;
-      margin: 4px 0 22px;
-    }
+    .intro-copy { text-align: center; font-size: 13.5px; line-height: 1.85; color: #2f4350; margin: 4px 0 22px; }
 
-    .btn-group {
-      margin-top: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex-shrink: 0;
-    }
+    .btn-group { margin-top: auto; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
+
     .btn {
       width: 100%;
       padding: 14px 18px;
@@ -434,24 +350,11 @@
       transition: transform 0.15s ease, opacity 0.2s ease;
       font-family: inherit;
     }
+
     .btn:active { transform: scale(0.98); }
-    .btn:disabled {
-      background: #9eb0ba;
-      border-color: #9eb0ba;
-      cursor: not-allowed;
-    }
-    .btn-soft {
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--deep);
-      border: 1px solid #c9d8e0;
-    }
-    .btn-line {
-      background: var(--line-green);
-      border-color: var(--line-green);
-      color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 600;
-    }
+    .btn:disabled { background: #9eb0ba; border-color: #9eb0ba; cursor: not-allowed; }
+    .btn-soft { background: rgba(255, 255, 255, 0.85); color: var(--deep); border: 1px solid #c9d8e0; }
+    .btn-line { background: var(--line-green); border-color: var(--line-green); color: #fff; font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; }
 
     .thumb-row {
       display: flex;
@@ -466,7 +369,9 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
+
     .thumb-row::-webkit-scrollbar { display: none; }
+
     .thumb {
       flex: 0 0 116px;
       aspect-ratio: 4 / 3;
@@ -481,36 +386,12 @@
       transform: scale(0.88);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, opacity 0.25s ease, box-shadow 0.25s ease;
     }
-    .thumb.in-center {
-      transform: scale(1.12);
-      opacity: 1;
-      z-index: 2;
-      box-shadow: 0 10px 24px rgba(11, 44, 64, 0.16);
-    }
-    .thumb.selected {
-      border-color: var(--ocean);
-      opacity: 1;
-      box-shadow: 0 10px 24px rgba(27, 92, 120, 0.26);
-    }
-    .thumb-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 10px;
-      overflow: hidden;
-      position: relative;
-    }
+
+    .thumb.in-center { transform: scale(1.12); opacity: 1; z-index: 2; box-shadow: 0 10px 24px rgba(11, 44, 64, 0.16); }
+    .thumb.selected { border-color: var(--ocean); opacity: 1; box-shadow: 0 10px 24px rgba(27, 92, 120, 0.26); }
+    .thumb-inner { width: 100%; height: 100%; border-radius: 10px; overflow: hidden; position: relative; }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb-num {
-      position: absolute;
-      left: 5px;
-      bottom: 5px;
-      font-size: 9px;
-      background: rgba(11, 44, 64, 0.65);
-      color: #fff;
-      padding: 1px 6px;
-      border-radius: 6px;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+    .thumb-num { position: absolute; left: 5px; bottom: 5px; font-size: 9px; background: rgba(11, 44, 64, 0.65); color: #fff; padding: 1px 6px; border-radius: 6px; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
 
     .blessing-list {
       flex: 1;
@@ -523,6 +404,7 @@
       padding: 2px 2px 12px;
       scrollbar-width: none;
     }
+
     .blessing-list::-webkit-scrollbar { display: none; }
 
     .custom-blessing-box {
@@ -533,24 +415,9 @@
       margin-bottom: 12px;
       flex-shrink: 0;
     }
-    .custom-blessing-box label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--ocean);
-      margin-bottom: 6px;
-    }
-    .custom-blessing-box textarea {
-      width: 100%;
-      border: 1px solid #c9d8e0;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 13px;
-      font-family: inherit;
-      resize: none;
-      outline: none;
-      line-height: 1.5;
-    }
+
+    .custom-blessing-box label { display: flex; justify-content: space-between; font-size: 11px; color: var(--ocean); margin-bottom: 6px; }
+    .custom-blessing-box textarea { width: 100%; border: 1px solid #c9d8e0; border-radius: 10px; padding: 8px 10px; font-size: 13px; font-family: inherit; resize: none; outline: none; line-height: 1.5; }
     .custom-blessing-box textarea:focus { border-color: var(--ocean); }
 
     .blessing-card {
@@ -565,29 +432,14 @@
       gap: 10px;
       transition: all 0.18s ease;
     }
-    .blessing-card.selected {
-      background: var(--deep);
-      border-color: var(--deep);
-      color: #fff;
-    }
+
+    .blessing-card.selected { background: var(--deep); border-color: var(--deep); color: #fff; }
     .blessing-card .b-text { font-size: 13px; line-height: 1.55; white-space: pre-line; }
-    .blessing-card .b-tag {
-      font-size: 10px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--mist);
-      color: var(--ocean);
-      white-space: nowrap;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+    .blessing-card .b-tag { font-size: 10px; padding: 3px 8px; border-radius: 999px; background: var(--mist); color: var(--ocean); white-space: nowrap; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
     .blessing-card.selected .b-tag { background: rgba(255, 255, 255, 0.18); color: #fff; }
 
-    .stamp-slots {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin: 2px 0 14px;
-    }
+    .stamp-slots { display: flex; justify-content: center; gap: 14px; margin: 2px 0 14px; }
+
     .stamp-slot {
       width: 58px;
       height: 58px;
@@ -601,21 +453,12 @@
       padding: 8px;
       overflow: hidden;
     }
+
     .stamp-slot:nth-child(1) { transform: rotate(-6deg); }
     .stamp-slot:nth-child(2) { transform: rotate(2deg); }
     .stamp-slot:nth-child(3) { transform: rotate(6deg); }
-    .stamp-slot.filled {
-      border-style: solid;
-      border-color: rgba(27, 92, 120, 0.35);
-      background: #ffffff;
-      box-shadow: 0 4px 12px rgba(11, 44, 64, 0.1);
-    }
-    .stamp-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
+    .stamp-slot.filled { border-style: solid; border-color: rgba(27, 92, 120, 0.35); background: #ffffff; box-shadow: 0 4px 12px rgba(11, 44, 64, 0.1); }
+    .stamp-slot img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
     .stamp-tray {
       flex: 1;
@@ -629,7 +472,9 @@
       align-content: start;
       scrollbar-width: none;
     }
+
     .stamp-tray::-webkit-scrollbar { display: none; }
+
     .stamp-btn {
       background: #fff;
       border: 1.5px solid #d9e5ec;
@@ -643,55 +488,21 @@
       gap: 4px;
       transition: all 0.15s ease;
     }
-    .stamp-btn img {
-      width: 32px;
-      height: 32px;
-      object-fit: contain;
-    }
+
+    .stamp-btn img { width: 32px; height: 32px; object-fit: contain; }
     .stamp-btn .label { font-size: 9.5px; color: var(--muted); }
     .stamp-btn.active { border-color: var(--ocean); background: #e6f2f7; }
 
-    .name-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .name-row label {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .name-row input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid #c9d8e0;
-      font-size: 13px;
-      font-family: inherit;
-      outline: none;
-      background: #fff;
-    }
+    .name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .name-row label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .name-row input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #c9d8e0; font-size: 13px; font-family: inherit; outline: none; background: #fff; }
     .name-row input:focus { border-color: var(--ocean); }
 
-    .card-msg {
-      font-size: 14px;
-      line-height: 1.8;
-      color: var(--deep);
-      white-space: pre-line;
-      margin-bottom: 10px;
-    }
+    .card-msg { font-size: 14px; line-height: 1.8; color: var(--deep); white-space: pre-line; margin-bottom: 10px; }
 
-    .cta-panel {
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: var(--radius-md);
-      padding: 15px;
-      margin-bottom: 14px;
-      border: 1px solid #d7e4eb;
-      flex-shrink: 0;
-    }
+    .cta-panel { background: rgba(255, 255, 255, 0.92); border-radius: var(--radius-md); padding: 15px; margin-bottom: 14px; border: 1px solid #d7e4eb; flex-shrink: 0; }
     .cta-panel h4 { margin: 0 0 10px; font-size: 13px; color: var(--deep); }
+
     .cta-link {
       display: flex;
       justify-content: space-between;
@@ -705,6 +516,7 @@
       margin-bottom: 8px;
       cursor: pointer;
     }
+
     .cta-link:last-child { margin-bottom: 0; }
 
     .modal-overlay {
@@ -718,35 +530,16 @@
       z-index: 999;
       padding: 20px;
     }
+
     .modal-overlay.show { display: flex; }
-    .modal-box {
-      background: #fff;
-      width: 100%;
-      max-width: 340px;
-      border-radius: 20px;
-      padding: 22px 20px 18px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(11, 44, 64, 0.25);
-    }
-    .modal-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--deep);
-      margin-bottom: 10px;
-    }
-    .modal-body {
-      font-size: 13px;
-      line-height: 1.7;
-      color: #364b58;
-      white-space: pre-line;
-      margin-bottom: 18px;
-      word-break: break-word;
-    }
+    .modal-box { background: #fff; width: 100%; max-width: 340px; border-radius: 20px; padding: 22px 20px 18px; text-align: center; box-shadow: 0 20px 50px rgba(11, 44, 64, 0.25); }
+    .modal-title { font-size: 15px; font-weight: 600; color: var(--deep); margin-bottom: 10px; }
+    .modal-body { font-size: 13px; line-height: 1.7; color: #364b58; white-space: pre-line; margin-bottom: 18px; word-break: break-word; }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="bubble-bg" id="bubbles"></div>
+    <div class="bubble-bg" id="bubbles" aria-hidden="true"></div>
 
     <header>
       <div class="brand-pill">
@@ -761,7 +554,7 @@
       <div class="step-title">寄出一封來自海裡的信封</div>
       <div class="postcard">
         <div class="photo-box" style="background: linear-gradient(160deg, #071e30 0%, #1d5375 55%, #7ea9be 100%);">
-          <img class="main-photo" src="img/1.jpeg" alt="OceanMurmurs" onerror="this.style.display='none'" />
+          <img class="main-photo" src="img/1.jpg" alt="OceanMurmurs" decoding="async" onerror="this.style.display='none'" />
           <div class="watermark-corner">
             <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
             <span>OCEANMURMURS</span>
@@ -788,7 +581,7 @@
       <div class="step-title">選擇你喜歡的海洋畫面</div>
       <div class="postcard">
         <div class="photo-box" id="select-photo-bg">
-          <img class="main-photo" id="select-main-img" src="img/1.jpeg" alt="主圖" onerror="this.style.display='none'" />
+          <img class="main-photo" id="select-main-img" src="img/1.jpg" alt="主圖" decoding="async" onerror="this.style.display='none'" />
           <div class="watermark-corner">
             <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
             <span>OCEANMURMURS</span>
@@ -835,7 +628,7 @@
       <div class="step-title">蓋上 3 枚潛水日誌印章</div>
       <div class="postcard">
         <div class="photo-box" id="dec-photo-bg">
-          <img class="main-photo" id="dec-img" src="img/1.jpeg" alt="主圖" onerror="this.style.display='none'" />
+          <img class="main-photo" id="dec-img" src="img/1.jpg" alt="主圖" decoding="async" onerror="this.style.display='none'" />
           <div class="watermark-corner">
             <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
             <span>OCEANMURMURS</span>
@@ -857,14 +650,13 @@
         <div class="name-grid">
           <div class="name-row">
             <label for="recipient-input">寫給誰（可留白）</label>
-            <input id="recipient-input" type="text" value="" oninput="updateRecipient(this.value)" placeholder="例：Dear 小美" />
+            <input id="recipient-input" type="text" oninput="updateRecipient(this.value)" placeholder="例：Dear 小美" />
           </div>
           <div class="name-row">
             <label for="sender-input">信封署名</label>
-            <input id="sender-input" type="text" value="" oninput="updateSender(this.value)" placeholder="將自動帶入 LINE 名稱" />
+            <input id="sender-input" type="text" oninput="updateSender(this.value)" placeholder="將自動帶入 LINE 名稱" />
           </div>
         </div>
-
         <div class="stamp-tray" id="stamp-tray"></div>
       </div>
 
@@ -879,7 +671,7 @@
       <div class="step-title">準備封入信封並傳送</div>
       <div class="postcard">
         <div class="photo-box" id="pre-photo-bg">
-          <img class="main-photo" id="pre-img" src="img/1.jpeg" alt="預覽" onerror="this.style.display='none'" />
+          <img class="main-photo" id="pre-img" src="img/1.jpg" alt="預覽" decoding="async" onerror="this.style.display='none'" />
           <div class="watermark-corner">
             <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
             <span>OCEANMURMURS</span>
@@ -906,7 +698,7 @@
 
       <div class="envelope-stage" id="sent-envelope" onclick="this.classList.toggle('pulled')">
         <div class="env-card-insert" id="sent-card-bg">
-          <img id="sent-card-img" src="img/1.jpeg" alt="信封內卡" onerror="this.style.display='none'" />
+          <img id="sent-card-img" src="img/1.jpg" alt="信封內卡" decoding="async" onerror="this.style.display='none'" />
           <div class="env-card-mini-body" id="sent-card-mini"></div>
         </div>
         <div class="env-pouch">
@@ -949,7 +741,7 @@
       <div id="recv-sealed-box">
         <div class="envelope-stage" id="recv-envelope" onclick="openReceivedEnvelope()">
           <div class="env-card-insert" id="recv-card-bg">
-            <img id="recv-card-img" src="img/1.jpeg" alt="信封內卡" onerror="this.style.display='none'" />
+            <img id="recv-card-img" src="img/1.jpg" alt="信封內卡" decoding="async" onerror="this.style.display='none'" />
           </div>
           <div class="env-pouch">
             <div class="env-notch"></div>
@@ -970,7 +762,7 @@
       <div id="recv-opened-box" style="display:none;">
         <div class="postcard">
           <div class="photo-box" id="rec-photo-bg">
-            <img class="main-photo" id="rec-img" src="img/1.jpeg" alt="收到的明信片" onerror="this.style.display='none'" />
+            <img class="main-photo" id="rec-img" src="img/1.jpg" alt="收到的明信片" decoding="async" onerror="this.style.display='none'" />
             <div class="watermark-corner">
               <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
               <span>OCEANMURMURS</span>
@@ -1021,34 +813,13 @@
       </div>
       <div style="font-size: 11px; color: var(--muted); margin-bottom: 8px;">有興趣的活動（可複選）</div>
       <div style="display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; padding-right: 4px; margin-bottom: 18px; font-size: 13px; color: var(--ink);">
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <input type="checkbox" name="interest" value="主題工作坊" />
-          <span>主題工作坊</span>
-        </label>
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <input type="checkbox" name="interest" value="體驗潛水" />
-          <span>體驗潛水</span>
-        </label>
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <input type="checkbox" name="interest" value="證照課程" />
-          <span>證照課程</span>
-        </label>
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <input type="checkbox" name="interest" value="Fun Dive" />
-          <span>Fun Dive</span>
-        </label>
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <input type="checkbox" name="interest" value="水肺複習課程" />
-          <span>水肺複習課程</span>
-        </label>
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <input type="checkbox" name="interest" value="國內外潛水旅遊" />
-          <span>國內外潛水旅遊 (學員限定)</span>
-        </label>
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <input type="checkbox" name="interest" value="跨界聯名潛旅" />
-          <span>跨界聯名潛旅 (學員限定)</span>
-        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><input type="checkbox" name="interest" value="主題工作坊" /><span>主題工作坊</span></label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><input type="checkbox" name="interest" value="體驗潛水" /><span>體驗潛水</span></label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><input type="checkbox" name="interest" value="證照課程" /><span>證照課程</span></label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><input type="checkbox" name="interest" value="Fun Dive" /><span>Fun Dive</span></label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><input type="checkbox" name="interest" value="水肺複習課程" /><span>水肺複習課程</span></label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><input type="checkbox" name="interest" value="國內外潛水旅遊" /><span>國內外潛水旅遊 (學員限定)</span></label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><input type="checkbox" name="interest" value="跨界聯名潛旅" /><span>跨界聯名潛旅 (學員限定)</span></label>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px;">
         <button class="btn" onclick="submitNotifyForm()">送出，海裡見</button>
@@ -1058,20 +829,19 @@
   </div>
 
   <script>
-    // ====== 需依實際上線設定調整 ======
-    const LIFF_ID = '2013414382-ONdOTq4r'; // 例：'2000000000-AbCdEfGh'，留空則走一般瀏覽器分享
+    const LIFF_ID = '2013414382-ONdOTq4r';
     const OFFICIAL_LINE_URL = 'https://line.me/R/ti/p/@898yqsqi';
 
     const CARDS = [
-      { id: 1, label: '靜止的藍洞光柱', src: 'img/1.jpeg', bg: 'linear-gradient(160deg, #071e30 0%, #1d5375 55%, #7ea9be 100%)', slogan: 'Inhale Blue, Exhale 2027', blessing: 'Inhale Blue, Exhale 2027\n願你新的一年自在呼吸' },
-      { id: 2, label: '氣泡上升的階梯', src: 'img/2.jpeg', bg: 'linear-gradient(180deg, #2d7aa0 0%, #0d3b59 55%, #071c2b 100%)', slogan: '讓每一次吐氣，都更靠近自己', blessing: '讓每一次吐氣，都更靠近自己\n2027 我們海裡見' },
-      { id: 3, label: '海龜剪影與浪花', src: 'img/3.jpeg', bg: 'linear-gradient(155deg, #0e4f63 0%, #2b8391 48%, #98c5cb 100%)', slogan: '願你今年，游進溫柔的海', blessing: '願你今年，游進溫柔的海\n一起去看小琉球的海龜吧' },
-      { id: 5, label: '水下微距的珊瑚眼', src: 'img/5.jpeg', bg: 'linear-gradient(145deg, #1b3a4b 0%, #3d6b7c 55%, #a3b9c2 100%)', slogan: '細節裡，藏著整片海洋', blessing: '細節裡，藏著整片海洋\n願你被溫柔與奇遇包圍' },
-      { id: 6, label: '水面與水下的分界線', src: 'img/6.jpeg', bg: 'linear-gradient(180deg, #8ec5e0 0%, #1a6585 50%, #092c40 100%)', slogan: '跨出水面，就是新世界', blessing: '跨出水面，就是新世界\n祝你 2027 勇敢啟程' },
-      { id: 7, label: '夜潛手電筒光束', src: 'img/7.jpeg', bg: 'linear-gradient(160deg, #050d1a 0%, #132d46 60%, #4b728c 100%)', slogan: '就算在深處，也有光陪你', blessing: '就算在深處，也有光陪你\n願你的新年溫暖明亮' },
-      { id: 8, label: '潛水員同行背影', src: 'img/8.jpeg', bg: 'linear-gradient(150deg, #0f3f5c 0%, #266b8c 55%, #6da4bd 100%)', slogan: '最好的風景，是有人一起下水', blessing: '最好的風景，是有人一起下水\n謝謝你陪我走過這一年' },
-      { id: 9, label: '海面下的倒影信封感', src: 'img/9.jpeg', bg: 'linear-gradient(170deg, #113952 0%, #2e6d8a 50%, #a5cadb 100%)', slogan: '給你的 2027 海洋密語', blessing: '給你的 2027 海洋密語\n願平靜與好運與你同在' },
-      { id: 10, label: '潛水裝備靜物陳列', src: 'img/10.jpeg', bg: 'linear-gradient(145deg, #2d3e48 0%, #5c7685 55%, #cfd8dc 100%)', slogan: '準備好了，就出發', blessing: '準備好了，就出發\n2027 一起去探索更多蔚藍' },
+      { id: 1, label: '靜止的藍洞光柱', src: 'img/1.jpg', bg: 'linear-gradient(160deg, #071e30 0%, #1d5375 55%, #7ea9be 100%)', slogan: 'Inhale Blue, Exhale 2027', blessing: 'Inhale Blue, Exhale 2027\n願你新的一年自在呼吸' },
+      { id: 2, label: '氣泡上升的階梯', src: 'img/2.jpg', bg: 'linear-gradient(180deg, #2d7aa0 0%, #0d3b59 55%, #071c2b 100%)', slogan: '讓每一次吐氣，都更靠近自己', blessing: '讓每一次吐氣，都更靠近自己\n2027 我們海裡見' },
+      { id: 3, label: '海龜剪影與浪花', src: 'img/3.jpg', bg: 'linear-gradient(155deg, #0e4f63 0%, #2b8391 48%, #98c5cb 100%)', slogan: '願你今年，游進溫柔的海', blessing: '願你今年，游進溫柔的海\n一起去看小琉球的海龜吧' },
+      { id: 5, label: '水下微距的珊瑚眼', src: 'img/5.jpg', bg: 'linear-gradient(145deg, #1b3a4b 0%, #3d6b7c 55%, #a3b9c2 100%)', slogan: '細節裡，藏著整片海洋', blessing: '細節裡，藏著整片海洋\n願你被溫柔與奇遇包圍' },
+      { id: 6, label: '水面與水下的分界線', src: 'img/6.jpg', bg: 'linear-gradient(180deg, #8ec5e0 0%, #1a6585 50%, #092c40 100%)', slogan: '跨出水面，就是新世界', blessing: '跨出水面，就是新世界\n祝你 2027 勇敢啟程' },
+      { id: 7, label: '夜潛手電筒光束', src: 'img/7.jpg', bg: 'linear-gradient(160deg, #050d1a 0%, #132d46 60%, #4b728c 100%)', slogan: '就算在深處，也有光陪你', blessing: '就算在深處，也有光陪你\n願你的新年溫暖明亮' },
+      { id: 8, label: '潛水員同行背影', src: 'img/8.jpg', bg: 'linear-gradient(150deg, #0f3f5c 0%, #266b8c 55%, #6da4bd 100%)', slogan: '最好的風景，是有人一起下水', blessing: '最好的風景，是有人一起下水\n謝謝你陪我走過這一年' },
+      { id: 9, label: '海面下的倒影信封感', src: 'img/9.jpg', bg: 'linear-gradient(170deg, #113952 0%, #2e6d8a 50%, #a5cadb 100%)', slogan: '給你的 2027 海洋密語', blessing: '給你的 2027 海洋密語\n願平靜與好運與你同在' },
+      { id: 10, label: '潛水裝備靜物陳列', src: 'img/10.jpg', bg: 'linear-gradient(145deg, #2d3e48 0%, #5c7685 55%, #cfd8dc 100%)', slogan: '準備好了，就出發', blessing: '準備好了，就出發\n2027 一起去探索更多蔚藍' },
     ];
 
     const EXTRA_BLESSINGS = [
@@ -1105,14 +875,10 @@
       recipient: '',
       sender: 'OceanMurmurs 潛伴',
       senderEdited: false,
+      isSharing: false,
     };
 
-    const liffStatus = {
-      ready: false,
-      inClient: false,
-      profileName: '',
-    };
-
+    const liffStatus = { ready: false, inClient: false, profileName: '' };
     let modalCallback = null;
 
     function showModal(title, body, cb = null) {
@@ -1124,11 +890,9 @@
 
     function closeModal() {
       document.getElementById('modal').classList.remove('show');
-      if (modalCallback) {
-        const fn = modalCallback;
-        modalCallback = null;
-        fn();
-      }
+      const fn = modalCallback;
+      modalCallback = null;
+      if (fn) fn();
     }
 
     function openOfficialLine() {
@@ -1145,8 +909,7 @@
 
     function submitNotifyForm() {
       const email = document.getElementById('notify-email').value.trim();
-      const interests = Array.from(document.querySelectorAll('#notify-modal input[name="interest"]:checked'))
-        .map(el => el.value);
+      const interests = [...document.querySelectorAll('#notify-modal input[name="interest"]:checked')].map(el => el.value);
 
       if (!email || !email.includes('@')) {
         showModal('Email 格式不對喔', '請輸入正確的 Email，方便我們寄送 2027 活動通知。');
@@ -1158,36 +921,34 @@
       document.getElementById('notify-email').value = '';
       document.querySelectorAll('#notify-modal input[name="interest"]').forEach(el => { el.checked = false; });
 
-      showModal(
-        '已收到你的登記',
-        `Email：${email}\n關注項目：${interestText}\n\n有新梯次或潛旅消息時，會第一時間通知你！`
-      );
+      showModal('已收到你的登記', `Email：${email}\n關注項目：${interestText}\n\n有新梯次或潛旅消息時，會第一時間通知你！`);
     }
 
     function spawnBubbles() {
       const box = document.getElementById('bubbles');
-      for (let i = 0; i < 10; i++) {
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < 8; i++) {
         const b = document.createElement('div');
         const size = 8 + Math.random() * 18;
         b.className = 'bubble';
-        b.style.width = size + 'px';
-        b.style.height = size + 'px';
-        b.style.left = Math.random() * 100 + '%';
-        b.style.animationDuration = (9 + Math.random() * 12) + 's';
-        b.style.animationDelay = (-Math.random() * 15) + 's';
-        box.appendChild(b);
+        b.style.width = `${size}px`;
+        b.style.height = `${size}px`;
+        b.style.left = `${Math.random() * 100}%`;
+        b.style.animationDuration = `${9 + Math.random() * 12}s`;
+        b.style.animationDelay = `${-Math.random() * 15}s`;
+        frag.appendChild(b);
       }
+      box.appendChild(frag);
     }
 
     function go(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
       window.scrollTo(0, 0);
       if (id === 's-blessing') renderBlessings();
-      if (id === 's-decorate') syncCard('dec');
-      if (id === 's-preview') syncCard('pre');
-      if (id === 's-sent') syncEnvelopes();
-      if (id === 's-received') {
+      else if (id === 's-decorate') syncCard('dec');
+      else if (id === 's-preview') syncCard('pre');
+      else if (id === 's-sent') syncEnvelopes();
+      else if (id === 's-received') {
         syncEnvelopes();
         document.getElementById('recv-sealed-box').style.display = 'block';
         document.getElementById('recv-opened-box').style.display = 'none';
@@ -1197,33 +958,43 @@
 
     function initThumbs() {
       const row = document.getElementById('thumb-row');
-      row.innerHTML = '';
+      const frag = document.createDocumentFragment();
       CARDS.forEach((c, idx) => {
         const el = document.createElement('div');
         el.className = 'thumb' + (idx === state.cardIdx ? ' selected in-center' : '');
-        el.innerHTML = `
-          <div class="thumb-inner" style="background:${c.bg}">
-            <img src="${c.src}" alt="${c.label}" onerror="this.style.display='none'" />
-            <span class="thumb-num">${c.id}</span>
-          </div>`;
+        const inner = document.createElement('div');
+        inner.className = 'thumb-inner';
+        inner.style.background = c.bg;
+        const img = document.createElement('img');
+        img.src = c.src;
+        img.alt = c.label;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.onerror = () => { img.style.display = 'none'; };
+        const num = document.createElement('span');
+        num.className = 'thumb-num';
+        num.textContent = String(c.id);
+        inner.append(img, num);
+        el.appendChild(inner);
         el.onclick = () => {
           selectCard(idx);
           el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         };
-        row.appendChild(el);
+        frag.appendChild(el);
       });
+      row.replaceChildren(frag);
 
       let scrollTimer = null;
       row.addEventListener('scroll', () => {
         updateCenterThumb();
         clearTimeout(scrollTimer);
         scrollTimer = setTimeout(updateCenterThumb, 60);
-      });
+      }, { passive: true });
     }
 
     function updateCenterThumb() {
       const row = document.getElementById('thumb-row');
-      const thumbs = row.querySelectorAll('.thumb');
+      const thumbs = [...row.querySelectorAll('.thumb')];
       if (!thumbs.length) return;
       const centerX = row.getBoundingClientRect().left + row.clientWidth / 2;
       let closestIdx = 0;
@@ -1231,10 +1002,7 @@
       thumbs.forEach((t, i) => {
         const rect = t.getBoundingClientRect();
         const dist = Math.abs(rect.left + rect.width / 2 - centerX);
-        if (dist < minDist) {
-          minDist = dist;
-          closestIdx = i;
-        }
+        if (dist < minDist) { minDist = dist; closestIdx = i; }
       });
       thumbs.forEach((t, i) => t.classList.toggle('in-center', i === closestIdx));
     }
@@ -1254,28 +1022,32 @@
 
     function renderBlessings() {
       const list = document.getElementById('blessing-list');
-      list.innerHTML = '';
       const currentCard = CARDS[state.cardIdx];
       const options = [
         { text: currentCard.blessing, tag: '本圖推薦' },
         ...CARDS.filter((_, i) => i !== state.cardIdx).map(c => ({ text: c.blessing, tag: c.label })),
         ...EXTRA_BLESSINGS.map(t => ({ text: t, tag: '歲末祝福' })),
       ];
+      const frag = document.createDocumentFragment();
       options.forEach(opt => {
         const el = document.createElement('div');
         el.className = 'blessing-card' + (state.blessingText === opt.text ? ' selected' : '');
-        el.innerHTML = `<div class="b-text">${opt.text}</div><span class="b-tag">${opt.tag}</span>`;
+        const textEl = document.createElement('div');
+        textEl.className = 'b-text';
+        textEl.textContent = opt.text;
+        const tagEl = document.createElement('span');
+        tagEl.className = 'b-tag';
+        tagEl.textContent = opt.tag;
+        el.append(textEl, tagEl);
         el.onclick = () => {
           state.blessingText = opt.text;
           const input = document.getElementById('custom-blessing-input');
-          if (input) {
-            input.value = '';
-            document.getElementById('custom-count').textContent = '0 / 40';
-          }
+          if (input) { input.value = ''; document.getElementById('custom-count').textContent = '0 / 40'; }
           renderBlessings();
         };
-        list.appendChild(el);
+        frag.appendChild(el);
       });
+      list.replaceChildren(frag);
     }
 
     function useCustomBlessing(val) {
@@ -1289,15 +1061,24 @@
 
     function initStamps() {
       const tray = document.getElementById('stamp-tray');
-      tray.innerHTML = '';
+      const frag = document.createDocumentFragment();
       STAMPS.forEach(s => {
         const el = document.createElement('div');
         el.className = 'stamp-btn';
-        el.id = 'st-' + s.id;
-        el.innerHTML = `<img src="${s.src}" alt="${s.name}" /><span class="label">${s.name}</span>`;
+        el.id = `st-${s.id}`;
+        const img = document.createElement('img');
+        img.src = s.src;
+        img.alt = s.name;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        const label = document.createElement('span');
+        label.className = 'label';
+        label.textContent = s.name;
+        el.append(img, label);
         el.onclick = () => toggleStamp(s);
-        tray.appendChild(el);
+        frag.appendChild(el);
       });
+      tray.replaceChildren(frag);
     }
 
     function toggleStamp(s) {
@@ -1308,18 +1089,31 @@
     }
 
     function removeStamp(idx) {
-      if (state.stamps[idx]) {
-        state.stamps.splice(idx, 1);
-        renderStampUI();
+      if (state.stamps[idx]) { state.stamps.splice(idx, 1); renderStampUI(); }
+    }
+
+    function renderStampSlots(container, stamps, filledOnly = false) {
+      const frag = document.createDocumentFragment();
+      const count = filledOnly ? stamps.length : 3;
+      for (let i = 0; i < count; i++) {
+        const st = stamps[i];
+        const slot = document.createElement('div');
+        slot.className = 'stamp-slot' + (st ? ' filled' : '');
+        if (!filledOnly) slot.onclick = () => removeStamp(i);
+        if (st) {
+          const img = document.createElement('img');
+          img.src = st.src;
+          img.alt = st.name;
+          img.decoding = 'async';
+          slot.appendChild(img);
+        }
+        frag.appendChild(slot);
       }
+      container.replaceChildren(frag);
     }
 
     function renderStampUI() {
-      document.querySelectorAll('#dec-slots .stamp-slot').forEach((el, i) => {
-        const st = state.stamps[i];
-        el.innerHTML = st ? `<img src="${st.src}" alt="${st.name}" />` : '';
-        el.classList.toggle('filled', Boolean(st));
-      });
+      renderStampSlots(document.getElementById('dec-slots'), state.stamps, false);
       document.querySelectorAll('.stamp-btn').forEach(el => {
         const id = el.id.replace('st-', '');
         el.classList.toggle('active', state.stamps.some(s => s.id === id));
@@ -1350,25 +1144,30 @@
       document.getElementById(`${prefix}-to`).textContent = state.recipient ? `To ${state.recipient}` : '';
       document.getElementById(`${prefix}-msg`).textContent = state.blessingText;
       document.getElementById(`${prefix}-sign`).textContent = `- ${state.sender} -`;
-      if (prefix === 'dec') {
-        renderStampUI();
-      } else {
-        document.getElementById(`${prefix}-slots`).innerHTML = state.stamps
-          .map(s => `<div class="stamp-slot filled"><img src="${s.src}" alt="${s.name}" /></div>`)
-          .join('');
-      }
+      if (prefix === 'dec') renderStampUI();
+      else renderStampSlots(document.getElementById(`${prefix}-slots`), state.stamps, true);
     }
 
     function syncEnvelopes() {
       const c = CARDS[state.cardIdx];
       const toText = state.recipient ? `To：${state.recipient}` : '';
+
       document.getElementById('sent-card-bg').style.background = c.bg;
       const sentImg = document.getElementById('sent-card-img');
       sentImg.style.display = 'block';
       sentImg.src = c.src;
-      document.getElementById('sent-card-mini').innerHTML =
-        `<div class="env-mini-stamps">${state.stamps.map(s => `<img src="${s.src}" alt="${s.name}" />`).join('')}</div>` +
-        `<div>${c.slogan}</div>`;
+      const mini = document.getElementById('sent-card-mini');
+      const miniStamps = document.createElement('div');
+      miniStamps.className = 'env-mini-stamps';
+      state.stamps.forEach(s => {
+        const img = document.createElement('img');
+        img.src = s.src;
+        img.alt = s.name;
+        miniStamps.appendChild(img);
+      });
+      const slogan = document.createElement('div');
+      slogan.textContent = c.slogan;
+      mini.replaceChildren(miniStamps, slogan);
       document.getElementById('sent-to-sub').textContent = toText;
       document.getElementById('sent-sign-sub').textContent = `來自 ${state.sender}`;
 
@@ -1390,7 +1189,6 @@
       }, 420);
     }
 
-    // ====== 分享參數與雙軌分享（圖二同款：上方祝福文字 + 下方半圓缺口信封預覽卡） ======
     function buildShareUrl() {
       const card = CARDS[state.cardIdx] || CARDS[0];
       const params = new URLSearchParams({
@@ -1400,23 +1198,16 @@
         to: (state.recipient || '').slice(0, 20),
         from: (state.sender || 'OceanMurmurs 潛伴').slice(0, 20),
       });
-      // 自訂祝福語才帶參數，減少網址長度
       if (state.blessingText && state.blessingText !== card.blessing) {
         params.set('msg', state.blessingText.slice(0, 40));
       }
-      const base = LIFF_ID
-        ? `https://liff.line.me/${LIFF_ID}`
-        : `${location.origin}${location.pathname}`;
+      const base = LIFF_ID ? `https://liff.line.me/${LIFF_ID}` : `${location.origin}${location.pathname}`;
       return `${base}?${params.toString()}`;
     }
 
     function buildGreetingText() {
       const toLine = state.recipient ? `To ${state.recipient}，\n` : '';
-      return (
-        `${toLine}來自 ${state.sender} 的佳節祝福。\n\n` +
-        `${state.blessingText}\n\n` +
-        `開啟信封，收下這份祝福，並製作專屬賀卡，傳遞你的回覆。`
-      );
+      return `${toLine}來自 ${state.sender} 的佳節祝福。\n\n${state.blessingText}\n\n開啟信封，收下這份祝福，並製作專屬賀卡，傳遞你的回覆。`;
     }
 
     async function copyShareLink() {
@@ -1440,26 +1231,14 @@
         contents: {
           type: 'bubble',
           size: 'kilo',
-          action: {
-            type: 'uri',
-            label: '開啟海洋信封',
-            uri: shareUrl,
-          },
+          action: { type: 'uri', label: '開啟海洋信封', uri: shareUrl },
           body: {
             type: 'box',
             layout: 'vertical',
             paddingAll: '0px',
             backgroundColor: '#ffffff',
             contents: [
-              // 上半部：選中的海洋照片（露出卡片頂端）
-              {
-                type: 'image',
-                url: heroUrl,
-                size: 'full',
-                aspectRatio: '16:10',
-                aspectMode: 'cover',
-              },
-              // 中間：白色半圓缺口＋信封上緣（負 margin 往上疊到照片上）
+              { type: 'image', url: heroUrl, size: 'full', aspectRatio: '16:10', aspectMode: 'cover' },
               {
                 type: 'box',
                 layout: 'vertical',
@@ -1471,50 +1250,11 @@
                 paddingEnd: '24px',
                 alignItems: 'center',
                 contents: [
-                  // 模擬信封頂部半圓弧缺口
-                  {
-                    type: 'box',
-                    layout: 'vertical',
-                    width: '64px',
-                    height: '64px',
-                    cornerRadius: '32px',
-                    backgroundColor: '#0b2c40',
-                    margin: '-56px',
-                    contents: [],
-                  },
-                  {
-                    type: 'text',
-                    text: 'OCEANMURMURS',
-                    weight: 'bold',
-                    size: 'sm',
-                    color: '#0b2c40',
-                    align: 'center',
-                    margin: 'xxl',
-                  },
-                  {
-                    type: 'text',
-                    text: '呼藍之間 · 2027',
-                    size: 'xxs',
-                    color: '#607380',
-                    align: 'center',
-                    margin: 'xs',
-                  },
-                  ...(state.recipient ? [{
-                    type: 'text',
-                    text: `To ${state.recipient}`,
-                    size: 'xs',
-                    color: '#1b5c78',
-                    align: 'center',
-                    margin: 'md',
-                  }] : []),
-                  {
-                    type: 'text',
-                    text: '點擊開啟信封',
-                    size: 'xxs',
-                    color: '#1b5c78',
-                    align: 'center',
-                    margin: 'xl',
-                  },
+                  { type: 'box', layout: 'vertical', width: '64px', height: '64px', cornerRadius: '32px', backgroundColor: '#0b2c40', margin: '-56px', contents: [] },
+                  { type: 'text', text: 'OCEANMURMURS', weight: 'bold', size: 'sm', color: '#0b2c40', align: 'center', margin: 'xxl' },
+                  { type: 'text', text: '呼藍之間 · 2027', size: 'xxs', color: '#607380', align: 'center', margin: 'xs' },
+                  ...(state.recipient ? [{ type: 'text', text: `To ${state.recipient}`, size: 'xs', color: '#1b5c78', align: 'center', margin: 'md' }] : []),
+                  { type: 'text', text: '點擊開啟信封', size: 'xxs', color: '#1b5c78', align: 'center', margin: 'xl' },
                 ],
               },
             ],
@@ -1524,36 +1264,36 @@
     }
 
     async function shareToLine() {
-      const shareUrl = buildShareUrl();
-      const greeting = buildGreetingText();
+      if (state.isSharing) return;
+      state.isSharing = true;
 
-      syncEnvelopes();
-      go('s-sent');
+      try {
+        const shareUrl = buildShareUrl();
+        const greeting = buildGreetingText();
+        syncEnvelopes();
+        go('s-sent');
 
-      // 1. LINE 內建 LIFF 且支援 shareTargetPicker：一次送出「祝福文字 + 信封預覽卡」
-      if (liffStatus.ready && window.liff?.isApiAvailable?.('shareTargetPicker')) {
-        try {
-          const flex = buildEnvelopeFlex(shareUrl);
-          const res = await window.liff.shareTargetPicker([
-            { type: 'text', text: greeting },
-            flex,
-          ]);
-          if (res) {
-            showModal('已透過 LINE 送出', '你的海洋信封已傳送給好友。');
-            return;
+        if (liffStatus.ready && window.liff?.isApiAvailable?.('shareTargetPicker')) {
+          try {
+            const res = await window.liff.shareTargetPicker([{ type: 'text', text: greeting }, buildEnvelopeFlex(shareUrl)]);
+            if (res) {
+              showModal('已透過 LINE 送出', '你的海洋信封已傳送給好友。');
+              return;
+            }
+          } catch (err) {
+            console.warn('shareTargetPicker fallback:', err);
           }
-        } catch (err) {
-          console.warn('shareTargetPicker 失敗，改走備援:', err);
         }
-      }
 
-      // 2. 備援（非 LIFF 環境或未開啟 Share Target Picker）
-      const fallbackText = `${greeting}\n\n${shareUrl}`;
-      const lineSchemeUrl = `https://line.me/R/msg/text/?${encodeURIComponent(fallbackText)}`;
-      const opened = window.open(lineSchemeUrl, '_blank', 'noopener,noreferrer');
-      if (!opened && navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(fallbackText).catch(() => {});
-        showModal('已複製分享內容', '請貼上到 LINE 聊天室：\n\n' + greeting);
+        const fallbackText = `${greeting}\n\n${shareUrl}`;
+        const lineSchemeUrl = `https://line.me/R/msg/text/?${encodeURIComponent(fallbackText)}`;
+        const opened = window.open(lineSchemeUrl, '_blank', 'noopener,noreferrer');
+        if (!opened && navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(fallbackText).catch(() => {});
+          showModal('已複製分享內容', `請貼上到 LINE 聊天室：\n\n${greeting}`);
+        }
+      } finally {
+        state.isSharing = false;
       }
     }
 
@@ -1568,48 +1308,36 @@
       const msg = q.get('msg');
       if (msg) state.blessingText = msg.slice(0, 120);
 
-      const stampIds = (q.get('stamps') || '')
-        .split(',')
-        .map(s => s.trim())
-        .filter(Boolean)
-        .slice(0, 3);
-      state.stamps = stampIds
-        .map(id => STAMPS.find(s => s.id === id))
-        .filter(Boolean);
+      const stampIds = (q.get('stamps') || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 3);
+      state.stamps = stampIds.map(id => STAMPS.find(s => s.id === id)).filter(Boolean);
 
       state.recipient = (q.get('to') || '').trim();
       const from = (q.get('from') || '').trim();
-      if (from) {
-        state.sender = from;
-        state.senderEdited = true;
-      }
+      if (from) { state.sender = from; state.senderEdited = true; }
 
-      const recInput = document.getElementById('recipient-input');
-      const sndInput = document.getElementById('sender-input');
-      if (recInput) recInput.value = state.recipient;
-      if (sndInput) sndInput.value = state.sender;
+      document.getElementById('recipient-input').value = state.recipient;
+      document.getElementById('sender-input').value = state.sender;
 
-      if (q.get('view') === 'received') {
-        go('s-received');
-        return true;
-      }
+      if (q.get('view') === 'received') { go('s-received'); return true; }
       return false;
     }
 
     async function initLiffQuietly() {
-      if (!LIFF_ID || !window.liff) return;
+      if (!LIFF_ID) return;
+      for (let i = 0; i < 10 && !window.liff; i++) {
+        await new Promise(r => setTimeout(r, 150));
+      }
+      if (!window.liff) return;
       try {
         await window.liff.init({ liffId: LIFF_ID });
         liffStatus.ready = true;
         liffStatus.inClient = window.liff.isInClient();
-
         if (liffStatus.inClient && window.liff.isLoggedIn()) {
           const profile = await window.liff.getProfile();
           liffStatus.profileName = profile.displayName || '';
           if (liffStatus.profileName && !state.senderEdited) {
             state.sender = liffStatus.profileName;
-            const sndInput = document.getElementById('sender-input');
-            if (sndInput) sndInput.value = state.sender;
+            document.getElementById('sender-input').value = state.sender;
             document.getElementById('dec-sign').textContent = `- ${state.sender} -`;
           }
         }
@@ -1626,14 +1354,14 @@
       go('s-photo');
     }
 
-    spawnBubbles();
-    initThumbs();
-    initStamps();
-    const openedAsReceiver = applyUrlParams();
-    if (!openedAsReceiver) {
-      selectCard(0);
-    }
-    initLiffQuietly();
+    document.addEventListener('DOMContentLoaded', () => {
+      spawnBubbles();
+      initThumbs();
+      initStamps();
+      const openedAsReceiver = applyUrlParams();
+      if (!openedAsReceiver) selectCard(0);
+      initLiffQuietly();
+    });
   </script>
 </body>
 </html>
