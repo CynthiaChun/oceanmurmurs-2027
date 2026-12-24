@@ -22,7 +22,8 @@
   <meta name="twitter:description" content="挑一張藍色畫面、蓋上 3 枚潛水日誌印章，寫下想對潛伴說的話，透過 LINE 寄出專屬你的 2027 海洋祝福。" />
   <meta name="twitter:image" content="https://cynthiachun.github.io/oceanmurmurs-2027/img/1.jpg" />
 
-  <!-- 預先建立連線，降低 LIFF 初始化延遲 -->
+  <!-- 預先載入首屏主圖 & 建立 LIFF 連線 -->
+  <link rel="preload" as="image" href="img/1.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://static.line-scdn.net" crossorigin />
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" defer></script>
 
@@ -543,7 +544,7 @@
 
     <header>
       <div class="brand-pill">
-        <img src="logo/OM_logo_B.png" alt="OM" onerror="this.style.display='none'" />
+        <img src="logo/OM_logo_B.png" alt="OM" decoding="async" onerror="this.style.display='none'" />
         <span>OCEANMURMURS</span>
       </div>
     </header>
@@ -554,9 +555,9 @@
       <div class="step-title">寄出一封來自海裡的信封</div>
       <div class="postcard">
         <div class="photo-box" style="background: linear-gradient(160deg, #071e30 0%, #1d5375 55%, #7ea9be 100%);">
-          <img class="main-photo" src="img/1.jpg" alt="OceanMurmurs" decoding="async" onerror="this.style.display='none'" />
+          <img class="main-photo" src="img/1.jpg" alt="OceanMurmurs" fetchpriority="high" decoding="async" onerror="this.style.display='none'" />
           <div class="watermark-corner">
-            <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
+            <img src="logo/OM_logo_W.png" alt="" decoding="async" onerror="this.style.display='none'" />
             <span>OCEANMURMURS</span>
           </div>
         </div>
@@ -581,9 +582,9 @@
       <div class="step-title">選擇你喜歡的海洋畫面</div>
       <div class="postcard">
         <div class="photo-box" id="select-photo-bg">
-          <img class="main-photo" id="select-main-img" src="img/1.jpg" alt="主圖" decoding="async" onerror="this.style.display='none'" />
+          <img class="main-photo" id="select-main-img" alt="主圖" decoding="async" onerror="this.style.display='none'" />
           <div class="watermark-corner">
-            <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
+            <img src="logo/OM_logo_W.png" alt="" decoding="async" onerror="this.style.display='none'" />
             <span>OCEANMURMURS</span>
           </div>
         </div>
@@ -628,9 +629,9 @@
       <div class="step-title">蓋上 3 枚潛水日誌印章</div>
       <div class="postcard">
         <div class="photo-box" id="dec-photo-bg">
-          <img class="main-photo" id="dec-img" src="img/1.jpg" alt="主圖" decoding="async" onerror="this.style.display='none'" />
+          <img class="main-photo" id="dec-img" alt="主圖" decoding="async" onerror="this.style.display='none'" />
           <div class="watermark-corner">
-            <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
+            <img src="logo/OM_logo_W.png" alt="" decoding="async" onerror="this.style.display='none'" />
             <span>OCEANMURMURS</span>
           </div>
         </div>
@@ -671,9 +672,9 @@
       <div class="step-title">準備封入信封並傳送</div>
       <div class="postcard">
         <div class="photo-box" id="pre-photo-bg">
-          <img class="main-photo" id="pre-img" src="img/1.jpg" alt="預覽" decoding="async" onerror="this.style.display='none'" />
+          <img class="main-photo" id="pre-img" alt="預覽" decoding="async" onerror="this.style.display='none'" />
           <div class="watermark-corner">
-            <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
+            <img src="logo/OM_logo_W.png" alt="" decoding="async" onerror="this.style.display='none'" />
             <span>OCEANMURMURS</span>
           </div>
         </div>
@@ -686,6 +687,7 @@
       </div>
       <div class="btn-group">
         <button class="btn btn-line" id="btn-share-line" onclick="shareToLine()">用 LINE 傳送祝福</button>
+        <button class="btn btn-soft" onclick="downloadEnvelopeCard()">下載專屬信封圖（發 IG / 傳 LINE）</button>
         <button class="btn btn-soft" onclick="copyShareLink()">複製信封連結（IG / Threads 貼文用）</button>
         <button class="btn btn-soft" onclick="go('s-decorate')">返回調整</button>
       </div>
@@ -698,13 +700,13 @@
 
       <div class="envelope-stage" id="sent-envelope" onclick="this.classList.toggle('pulled')">
         <div class="env-card-insert" id="sent-card-bg">
-          <img id="sent-card-img" src="img/1.jpg" alt="信封內卡" decoding="async" onerror="this.style.display='none'" />
+          <img id="sent-card-img" alt="信封內卡" decoding="async" onerror="this.style.display='none'" />
           <div class="env-card-mini-body" id="sent-card-mini"></div>
         </div>
         <div class="env-pouch">
           <div class="env-notch"></div>
           <div class="env-seal">
-            <img src="logo/OM_logo_B.png" alt="OM Seal" onerror="this.parentElement.textContent='🌊'" />
+            <img src="logo/OM_logo_B.png" alt="OM Seal" decoding="async" onerror="this.parentElement.textContent='🌊'" />
           </div>
           <div class="env-title">OCEANMURMURS</div>
           <div class="env-to" id="sent-to-sub"></div>
@@ -728,6 +730,7 @@
 
       <div class="btn-group">
         <button class="btn" onclick="go('s-received')">模擬好友收到信封（拆封頁）</button>
+        <button class="btn btn-soft" onclick="downloadEnvelopeCard()">下載專屬信封圖（發 IG / 傳 LINE）</button>
         <button class="btn btn-soft" onclick="copyShareLink()">複製這張信封連結</button>
         <button class="btn btn-soft" onclick="restart()">製作下一張</button>
       </div>
@@ -741,12 +744,12 @@
       <div id="recv-sealed-box">
         <div class="envelope-stage" id="recv-envelope" onclick="openReceivedEnvelope()">
           <div class="env-card-insert" id="recv-card-bg">
-            <img id="recv-card-img" src="img/1.jpg" alt="信封內卡" decoding="async" onerror="this.style.display='none'" />
+            <img id="recv-card-img" alt="信封內卡" decoding="async" onerror="this.style.display='none'" />
           </div>
           <div class="env-pouch">
             <div class="env-notch"></div>
             <div class="env-seal">
-              <img src="logo/OM_logo_B.png" alt="OM Seal" onerror="this.parentElement.textContent='✉️'" />
+              <img src="logo/OM_logo_B.png" alt="OM Seal" decoding="async" onerror="this.parentElement.textContent='✉️'" />
             </div>
             <div class="env-title">OCEANMURMURS</div>
             <div class="env-to" id="recv-to-sub"></div>
@@ -762,9 +765,9 @@
       <div id="recv-opened-box" style="display:none;">
         <div class="postcard">
           <div class="photo-box" id="rec-photo-bg">
-            <img class="main-photo" id="rec-img" src="img/1.jpg" alt="收到的明信片" decoding="async" onerror="this.style.display='none'" />
+            <img class="main-photo" id="rec-img" alt="收到的明信片" decoding="async" onerror="this.style.display='none'" />
             <div class="watermark-corner">
-              <img src="logo/OM_logo_W.png" alt="" onerror="this.style.display='none'" />
+              <img src="logo/OM_logo_W.png" alt="" decoding="async" onerror="this.style.display='none'" />
               <span>OCEANMURMURS</span>
             </div>
           </div>
@@ -876,8 +879,11 @@
       sender: 'OceanMurmurs 潛伴',
       senderEdited: false,
       isSharing: false,
+      thumbsLoaded: false,
+      stampsLoaded: false,
     };
 
+    const imageCache = new Map();
     const liffStatus = { ready: false, inClient: false, profileName: '' };
     let modalCallback = null;
 
@@ -927,7 +933,7 @@
     function spawnBubbles() {
       const box = document.getElementById('bubbles');
       const frag = document.createDocumentFragment();
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < 6; i++) {
         const b = document.createElement('div');
         const size = 8 + Math.random() * 18;
         b.className = 'bubble';
@@ -944,11 +950,20 @@
     function go(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
       window.scrollTo(0, 0);
-      if (id === 's-blessing') renderBlessings();
-      else if (id === 's-decorate') syncCard('dec');
-      else if (id === 's-preview') syncCard('pre');
-      else if (id === 's-sent') syncEnvelopes();
-      else if (id === 's-received') {
+
+      if (id === 's-photo') {
+        if (!state.thumbsLoaded) initThumbs();
+        selectCard(state.cardIdx);
+      } else if (id === 's-blessing') {
+        renderBlessings();
+      } else if (id === 's-decorate') {
+        if (!state.stampsLoaded) initStamps();
+        syncCard('dec');
+      } else if (id === 's-preview') {
+        syncCard('pre');
+      } else if (id === 's-sent') {
+        syncEnvelopes();
+      } else if (id === 's-received') {
         syncEnvelopes();
         document.getElementById('recv-sealed-box').style.display = 'block';
         document.getElementById('recv-opened-box').style.display = 'none';
@@ -957,6 +972,8 @@
     }
 
     function initThumbs() {
+      if (state.thumbsLoaded) return;
+      state.thumbsLoaded = true;
       const row = document.getElementById('thumb-row');
       const frag = document.createDocumentFragment();
       CARDS.forEach((c, idx) => {
@@ -1060,6 +1077,8 @@
     }
 
     function initStamps() {
+      if (state.stampsLoaded) return;
+      state.stampsLoaded = true;
       const tray = document.getElementById('stamp-tray');
       const frag = document.createDocumentFragment();
       STAMPS.forEach(s => {
@@ -1187,6 +1206,169 @@
         document.getElementById('recv-sealed-box').style.display = 'none';
         document.getElementById('recv-opened-box').style.display = 'block';
       }, 420);
+    }
+
+    function loadImageSafe(src) {
+      if (imageCache.has(src)) return imageCache.get(src);
+      const p = new Promise(resolve => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+      imageCache.set(src, p);
+      return p;
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    async function downloadEnvelopeCard() {
+      const card = CARDS[state.cardIdx] || CARDS[0];
+      const W = 1080;
+      const H = 1350;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#eef5f8');
+      bg.addColorStop(1, '#d8e6ee');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const cardX = 96;
+      const cardY = 86;
+      const cardW = W - 192;
+      const cardH = 620;
+      ctx.save();
+      drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 36);
+      ctx.fillStyle = '#0b2c40';
+      ctx.fill();
+      ctx.clip();
+
+      const [photo, logo, ...stampImgs] = await Promise.all([
+        loadImageSafe(card.src),
+        loadImageSafe('logo/OM_logo_B.png'),
+        ...state.stamps.map(s => loadImageSafe(s.src)),
+      ]);
+
+      if (photo) {
+        const scale = Math.max(cardW / photo.width, cardH / photo.height);
+        const dw = photo.width * scale;
+        const dh = photo.height * scale;
+        ctx.drawImage(photo, cardX + (cardW - dw) / 2, cardY + (cardH - dh) / 2, dw, dh);
+      }
+      ctx.restore();
+
+      const envX = 56;
+      const envY = 520;
+      const envW = W - 112;
+      const envH = 740;
+      const notchR = 96;
+      const notchCX = W / 2;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(11, 44, 64, 0.14)';
+      ctx.shadowBlur = 40;
+      ctx.shadowOffsetY = 18;
+      ctx.beginPath();
+      ctx.moveTo(envX + 36, envY);
+      ctx.lineTo(notchCX - notchR, envY);
+      ctx.arc(notchCX, envY, notchR, Math.PI, 0, true);
+      ctx.lineTo(envX + envW - 36, envY);
+      ctx.quadraticCurveTo(envX + envW, envY, envX + envW, envY + 36);
+      ctx.lineTo(envX + envW, envY + envH - 42);
+      ctx.quadraticCurveTo(envX + envW, envY + envH, envX + envW - 42, envY + envH);
+      ctx.lineTo(envX + 42, envY + envH);
+      ctx.quadraticCurveTo(envX, envY + envH, envX, envY + envH - 42);
+      ctx.lineTo(envX, envY + 36);
+      ctx.quadraticCurveTo(envX, envY, envX + 36, envY);
+      ctx.closePath();
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.restore();
+
+      if (logo) {
+        const lw = 110;
+        const lh = (logo.height / logo.width) * lw;
+        ctx.drawImage(logo, W / 2 - lw / 2, envY + 125, lw, lh);
+      }
+
+      const stampSize = 86;
+      const gap = 36;
+      const startX = W / 2 - ((stampImgs.length * stampSize + Math.max(0, stampImgs.length - 1) * gap) / 2);
+      const stampY = envY + 265;
+      stampImgs.forEach((stImg, i) => {
+        const cx = startX + i * (stampSize + gap) + stampSize / 2;
+        const cy = stampY + stampSize / 2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, stampSize / 2 + 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#f6fafc';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(27, 92, 120, 0.35)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        if (stImg) {
+          ctx.drawImage(stImg, cx - stampSize / 2 + 10, cy - stampSize / 2 + 10, stampSize - 20, stampSize - 20);
+        }
+        ctx.restore();
+      });
+
+      ctx.textAlign = 'center';
+      if (state.recipient) {
+        ctx.fillStyle = '#1b5c78';
+        ctx.font = '600 32px "PingFang TC", "Noto Serif TC", sans-serif';
+        ctx.fillText(`To ${state.recipient}`, W / 2, envY + 415);
+      }
+
+      ctx.fillStyle = '#0b2c40';
+      ctx.font = '500 36px "Noto Serif TC", "PingFang TC", sans-serif';
+      (state.blessingText || '').split('\n').slice(0, 3).forEach((line, idx) => {
+        ctx.fillText(line.slice(0, 22), W / 2, envY + 480 + idx * 54);
+      });
+
+      ctx.fillStyle = '#607380';
+      ctx.font = '400 28px "PingFang TC", sans-serif';
+      ctx.fillText(`— ${state.sender} —`, W / 2, envY + 640);
+
+      ctx.fillStyle = '#1b5c78';
+      ctx.font = '600 22px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('OCEANMURMURS  ·  2027', W / 2, envY + 695);
+
+      canvas.toBlob(async blob => {
+        if (!blob) {
+          showModal('產生圖片失敗', '請稍後再試一次，或直接截圖分享。');
+          return;
+        }
+        const fileName = `oceanmurmurs-2027-${card.id}.png`;
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        if (navigator.canShare?.({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: 'OceanMurmurs 2027 海洋信封賀卡' });
+            return;
+          } catch (_) {}
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showModal('已下載專屬信封圖', '可以直接發到 IG 限動、貼文，或從相簿傳給 LINE 好友！');
+      }, 'image/png');
     }
 
     function buildShareUrl() {
@@ -1356,10 +1538,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       spawnBubbles();
-      initThumbs();
-      initStamps();
-      const openedAsReceiver = applyUrlParams();
-      if (!openedAsReceiver) selectCard(0);
+      applyUrlParams();
       initLiffQuietly();
     });
   </script>
