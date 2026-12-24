@@ -1516,9 +1516,17 @@
               showModal('已透過 LINE 送出', '訊息與信封卡片已傳送，好友點選卡片即可拆封。');
               return;
             }
+            return; // 使用者按取消，直接結束，不要掉回 fallback
           } catch (err) {
-            console.warn('shareTargetPicker fallback:', err);
+            showModal('Flex 分享失敗', `錯誤原因：${err?.message || err}`);
+            return;
           }
+        } else {
+          showModal(
+            '目前不在 LIFF 分享環境',
+            `liffReady: ${liffStatus.ready}\ninClient: ${liffStatus.inClient}\napiAvailable: ${window.liff?.isApiAvailable?.('shareTargetPicker')}`
+          );
+          return;
         }
 
         // 2. 非 LIFF 環境：先嘗試用系統分享直接帶「圖片 + 訊息」（不附網址）
